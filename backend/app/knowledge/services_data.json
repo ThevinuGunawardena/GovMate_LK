@@ -1,0 +1,659 @@
+[
+  {
+    "id": "nic-application",
+    "category": "Identity & Civil Status",
+    "title": {
+      "en": "National Identity Card (NIC) – First-Time & Replacement",
+      "si": "ජාතික හැඳුනුම්පත (NIC) – පළමු වරට සහ නැවත නිකුත් කිරීම",
+      "ta": "தேசிய அடையாள அட்டை (NIC) – முதல் விண்ணப்பம் மற்றும் மாற்று அட்டை"
+    },
+    "summary": {
+      "en": "Apply for a first-time Sri Lankan National Identity Card at age 15+, amend existing details, or replace a lost/damaged NIC through your Grama Niladhari, School Principal, or DRP.",
+      "si": "වයස අවුරුදු 15 සම්පූර්ණ වූ පසු පළමු වරට ජාතික හැඳුනුම්පත ලබා ගැනීම, විස්තර සංශෝධනය හෝ නැතිවූ හැඳුනුම්පතක් නැවත ලබා ගැනීම.",
+      "ta": "15 வயதுக்கு மேற்பட்டவர்கள் முதல் முறையாக தேசிய அடையாள அட்டை பெறுதல், விவரங்களை திருத்துதல் அல்லது தொலைந்த அட்டையை மீண்டும் பெறுதல்."
+    },
+    "authority": "Department for Registration of Persons (DRP)",
+    "official_url": "https://drp.gov.lk",
+    "last_verified": "2026-12-03",
+    "estimated_timeline": "Normal: ~4–8 weeks via DS/DRP; One-Day Service available at DRP Head Office (Battaramulla) / regional offices",
+    "fee_summary": "First-time normal: Free; Amendment: LKR 500; Duplicate: LKR 1,000; One-Day surcharge: LKR 2,000",
+    "keywords": ["nic", "identity card", "national identity", "drp", "grama niladhari", "birth certificate", "icao", "හැඳුනුම්පත", "அடையாள அட்டை"],
+    "eligibility": [
+      "Every Sri Lankan citizen who reaches or has attained the age of 15 years must apply for an NIC.",
+      "School applicants channel applications through their School Principal or Parivenadhipathi.",
+      "General/adult applicants apply through the Grama Niladhari (GN) of their residential division, counter-signed by the Divisional Secretary.",
+      "Estate residents apply through the Estate Superintendent."
+    ],
+    "fees": [
+      {"item": "First-time NIC registration (Normal service)", "amount": "Free (waived under the Act)"},
+      {"item": "Revised / Amended NIC (name, address, or detail change)", "amount": "LKR 500.00"},
+      {"item": "Duplicate NIC (lost or damaged card)", "amount": "LKR 1,000.00"},
+      {"item": "One-Day Service surcharge (expedited processing)", "amount": "LKR 2,000.00"},
+      {"item": "Late registration / false information penalty", "amount": "LKR 2,500.00"}
+    ],
+    "deadlines_and_validity": [
+      "Citizens must apply upon reaching age 15 (first-time applications are typically processed once turning 16).",
+      "ICAO standard studio photographs must be taken within the last 6 months from a DRP-registered photo studio.",
+      "Failure to apply within the prescribed statutory period may incur a fine of LKR 2,500.00."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Obtain the Official Application Form",
+        "description": "Collect Form D.R.P/1, 7, or 8 from your Grama Niladhari (GN), School Principal, or download forms via drp.gov.lk.",
+        "where": "Grama Niladhari Office / School / drp.gov.lk"
+      },
+      {
+        "step_number": 2,
+        "title": "Get ICAO-Standard Photographs",
+        "description": "Visit a DRP-registered photo studio to obtain ICAO-compliant digital photographs (taken within 6 months) and keep the studio acknowledgement slip/code.",
+        "where": "DRP-Registered Photo Studio"
+      },
+      {
+        "step_number": 3,
+        "title": "Certify Application & Supporting Documents",
+        "description": "Attach your original Birth Certificate (or certified extract) and submit the form to your Grama Niladhari (or School Principal) for certification and Divisional Secretary counter-signature.",
+        "where": "Grama Niladhari & Divisional Secretariat"
+      },
+      {
+        "step_number": 4,
+        "title": "Pay Applicable Fee & Submit",
+        "description": "First-time normal applications are free; pay amendment, duplicate, or One-Day fees via certifying officer or Divisional Secretariat Shroff / DRP counter, and keep the payment receipt.",
+        "where": "Divisional Secretariat / DRP Head Office (Suhurupaya, Battaramulla)"
+      },
+      {
+        "step_number": 5,
+        "title": "Track & Collect Your NIC",
+        "description": "Retain the acknowledgement slip to track status or collect your card (same day for One-Day service at DRP; posted/collected via DS for normal service).",
+        "where": "DRP / Registered Post"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "nic-form",
+        "item": "Completed DRP Application Form (Form D.R.P/1, 7, or 8 depending on category)",
+        "required": true,
+        "condition": "Certified by School Principal, Grama Niladhari, or Estate Superintendent",
+        "source_title": "Department for Registration of Persons – NIC Application Guide",
+        "source_url": "https://drp.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "nic-birth-cert",
+        "item": "Original Birth Certificate (or extract certified by Additional District Registrar)",
+        "required": true,
+        "condition": "Required for first-time applicants and detail verification",
+        "source_title": "Department for Registration of Persons – Required Documents",
+        "source_url": "https://drp.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "nic-photo",
+        "item": "ICAO-standard photographs / studio acknowledgement from a DRP-registered studio (taken within 6 months)",
+        "required": true,
+        "condition": "Standard non-registered photos are not accepted",
+        "source_title": "Department for Registration of Persons – Photo Guidelines",
+        "source_url": "https://drp.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "nic-residence-proof",
+        "item": "Grama Niladhari residential confirmation / police report (if lost) or marriage/profession certificates (if updating)",
+        "required": false,
+        "condition": "Required for duplicate (lost) NICs or name/civil status/profession amendments",
+        "source_title": "Department for Registration of Persons – Amendments & Duplicates",
+        "source_url": "https://drp.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "nic-payment-receipt",
+        "item": "Official fee payment receipt (if applying for amendment, duplicate, or One-Day service)",
+        "required": false,
+        "condition": "Not required for free first-time normal applications",
+        "source_title": "Department for Registration of Persons – Fee Schedule",
+        "source_url": "https://drp.gov.lk",
+        "last_verified": "2026-12-03"
+      }
+    ],
+    "uncertainty_notes": [
+      "One-Day service availability and daily token quotas at DRP Battaramulla or regional offices can change; verify appointment rules on drp.gov.lk before travelling.",
+      "Additional documents may be requested if your Birth Certificate contains spelling discrepancies or missing parent details."
+    ],
+    "source_links": [
+      {"label": "Department for Registration of Persons (Official Portal)", "url": "https://drp.gov.lk"}
+    ]
+  },
+  {
+    "id": "sri-lanka-passport",
+    "category": "Travel & Immigration",
+    "title": {
+      "en": "Sri Lanka Passport (All-Countries) – New & Renewal",
+      "si": "ශ්‍රී ලංකා විදේශ ගමන් බලපත්‍රය – නව සහ අලුත් කිරීම",
+      "ta": "இலங்கை கடவுச்சீட்டு (Passport) – புதியது மற்றும் புதுப்பித்தல்"
+    },
+    "summary": {
+      "en": "Apply for a new or renewed Sri Lankan All-Countries passport via online pre-application and biometric appointment at Battaramulla or regional immigration offices.",
+      "si": "මාර්ගගත පූර්ව අයදුම්පත සහ ජෛවමිතික ඇඟිලි සලකුණු හරහා නව හෝ අලුත් කළ විදේශ ගමන් බලපත්‍රයක් ලබා ගැනීම.",
+      "ta": "இணைய முன்பதிவு மற்றும் கைரேகை பதிவு மூலம் புதிய அல்லது புதுப்பிக்கப்பட்ட இலங்கை கடவுச்சீட்டைப் பெறுதல்."
+    },
+    "authority": "Department of Immigration and Emigration",
+    "official_url": "https://www.immigration.gov.lk",
+    "last_verified": "2026-12-03",
+    "estimated_timeline": "Normal: ~30 working days (varies by queue); Urgent / One-Day: Same day at eligible offices",
+    "fee_summary": "Adult Normal: LKR 10,000; Adult Urgent (One-Day): LKR 20,000; Child (<16): LKR 3,000 Normal / LKR 9,000 Urgent",
+    "keywords": ["passport", "immigration", "k-35a", "k35a", "battaramulla", "suhurupaya", "travel", "ගමන් බලපත්‍රය", "கடவுச்சீட்டு"],
+    "eligibility": [
+      "Sri Lankan citizens holding a valid National Identity Card (for applicants aged 16 and above).",
+      "Applicants aged 16–60 must appear in person for mandatory fingerprint and digital signature capture.",
+      "Children under 16 require birth certificate, parents' passports/NICs, and parental consent."
+    ],
+    "fees": [
+      {"item": "All-Countries Passport – Normal Service (Adult)", "amount": "LKR 10,000.00"},
+      {"item": "All-Countries Passport – Urgent / One-Day Service (Adult)", "amount": "LKR 20,000.00"},
+      {"item": "Child Passport (<16 years) – Normal Service", "amount": "LKR 3,000.00"},
+      {"item": "Child Passport (<16 years) – Urgent / One-Day Service", "amount": "LKR 9,000.00"}
+    ],
+    "deadlines_and_validity": [
+      "Normal service turnaround is typically ~30 working days, subject to operational demand.",
+      "Urgent One-Day service requires early arrival / valid appointment at Battaramulla Head Office or designated regional offices.",
+      "Ordinary Sri Lankan passports are generally valid for 10 years (adult) or shorter periods for minors as stated on issue."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Get Digital Photo Acknowledgement",
+        "description": "Have your photograph captured at an Immigration-authorized photo studio (or internal office studio) and keep the printed acknowledgement slip. Standard loose printed photos are not accepted.",
+        "where": "Authorized Photo Studio"
+      },
+      {
+        "step_number": 2,
+        "title": "Submit Online Pre-Application & Book Appointment",
+        "description": "Use the 'Apply Passport Online' portal on www.immigration.gov.lk, enter your details with a valid mobile number and email, and reserve an appointment slot.",
+        "where": "www.immigration.gov.lk"
+      },
+      {
+        "step_number": 3,
+        "title": "Prepare Form K-35A & Originals + Photocopies",
+        "description": "Fill Form K-35A (if required alongside your online reference) and gather original NIC, Birth Certificate, previous passport (if renewing), and clear photocopies.",
+        "where": "Applicant Preparation"
+      },
+      {
+        "step_number": 4,
+        "title": "Visit Office for Biometrics & Verification",
+        "description": "Appear in person at Battaramulla (Suhurupaya), a Regional Office (Kandy, Matara, Vavuniya, Kurunegala, Jaffna), or a designated DS-DRP unit for document check, payment, and fingerprint capture.",
+        "where": "Immigration Head Office / Regional Office / DS-DRP Unit"
+      },
+      {
+        "step_number": 5,
+        "title": "Collect Your Passport",
+        "description": "Collect your passport the same day under One-Day service (at eligible offices) or receive/collect per normal-service instructions.",
+        "where": "Immigration Counter / Registered Delivery"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "pp-form-k35a",
+        "item": "Completed Passport Application Form K-35A (and online appointment confirmation)",
+        "required": true,
+        "condition": "Downloadable from immigration.gov.lk or available at regional/DS offices",
+        "source_title": "Department of Immigration and Emigration – Passport Application",
+        "source_url": "https://www.immigration.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "pp-nic",
+        "item": "Original National Identity Card (NIC) + clear photocopy (front & back)",
+        "required": true,
+        "condition": "Mandatory for applicants aged 16+",
+        "source_title": "Department of Immigration and Emigration – General Requirements",
+        "source_url": "https://www.immigration.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "pp-birth-cert",
+        "item": "Original Birth Certificate + clear photocopy",
+        "required": true,
+        "condition": "Required for first-time and verification checks",
+        "source_title": "Department of Immigration and Emigration – General Requirements",
+        "source_url": "https://www.immigration.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "pp-photo-slip",
+        "item": "Authorized Photo Studio acknowledgement slip (digital photo reference)",
+        "required": true,
+        "condition": "Loose printed photos from non-linked studios are not accepted",
+        "source_title": "Department of Immigration and Emigration – Photo Rules",
+        "source_url": "https://www.immigration.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "pp-marriage-prof",
+        "item": "Marriage Certificate / Educational or Service Letters (original + copies)",
+        "required": false,
+        "condition": "Required only if adding spouse surname or listing a profession in the passport",
+        "source_title": "Department of Immigration and Emigration – Special Endorsements",
+        "source_url": "https://www.immigration.gov.lk",
+        "last_verified": "2026-12-03"
+      }
+    ],
+    "uncertainty_notes": [
+      "Online appointment slot availability and normal-service processing durations fluctuate; verify current notices on www.immigration.gov.lk or call the hotline 1962 before visiting.",
+      "Urgent One-Day service is generally restricted to the Battaramulla Head Office and selected regional offices (check current office eligibility)."
+    ],
+    "source_links": [
+      {"label": "Department of Immigration & Emigration", "url": "https://www.immigration.gov.lk"},
+      {"label": "Official Hotline: 1962", "url": "https://www.immigration.gov.lk"}
+    ]
+  },
+  {
+    "id": "driving-licence",
+    "category": "Transport & Licensing",
+    "title": {
+      "en": "New Driving Licence (NTMI Medical, Written & Practical Tests)",
+      "si": "නව රියදුරු බලපත්‍රය (වෛද්‍ය පරීක්ෂණය, ලිඛිත හා ප්‍රායෝගික පරීක්ෂණ)",
+      "ta": "புதிய சாரதி அனுமதிப்பத்திரம் (மருத்துவ, எழுத்து மற்றும் செயல்முறைத் தேர்வு)"
+    },
+    "summary": {
+      "en": "Step-by-step process to obtain a new Sri Lankan driving licence: NTMI Medical Fitness Certificate, DMT written exam for a Learner Permit, and practical driving trial.",
+      "si": "NTMI වෛද්‍ය සහතිකය, DMT ලිඛිත පරීක්ෂණයෙන් පුහුණු බලපත්‍රය සහ ප්‍රායෝගික පරීක්ෂණය හරහා නව රියදුරු බලපත්‍රය ලබා ගැනීම.",
+      "ta": "NTMI மருத்துவச் சான்றிதழ், DMT எழுத்துத் தேர்வு மற்றும் செயல்முறை சோதனை மூலம் புதிய சாரதி அனுமதிப்பத்திரம் பெறுதல்."
+    },
+    "authority": "Department of Motor Traffic (DMT) & National Transport Medical Institute (NTMI)",
+    "official_url": "https://dmt.gov.lk",
+    "last_verified": "2026-12-03",
+    "estimated_timeline": "Minimum 3 months holding a Learner Permit before facing the practical trial",
+    "fee_summary": "Official DMT application, exam & NTMI medical fees apply (check dmt.gov.lk / ntmi.lk for current tariffs)",
+    "keywords": ["driving licence", "license", "dmt", "ntmi", "medical", "learner permit", "werahera", "රියදුරු බලපත්‍රය", "சாரதி அனுமதிப்பத்திரம்"],
+    "eligibility": [
+      "Minimum age 17 years to obtain the NTMI Medical Certificate, sit the written test, and receive a Learner Permit for light vehicles.",
+      "Minimum age 18 years to face the practical driving test and hold a full light-vehicle driving licence.",
+      "Must hold the Learner Permit for at least 3 months before sitting the practical trial."
+    ],
+    "fees": [
+      {"item": "NTMI Medical Fitness Certificate fee", "amount": "Payable at NTMI counter (check appointment.ntmi.lk for current fee)"},
+      {"item": "DMT New Driving Licence application, written & practical test fees", "amount": "Varies by vehicle class & re-test count (check dmt.gov.lk)"}
+    ],
+    "deadlines_and_validity": [
+      "NTMI Medical Fitness Certificate is valid for 6 months from the date of issue.",
+      "Learner Permit is valid for up to 18 months from issuance.",
+      "Minimum 3-month waiting period from Learner Permit issue date before the practical test."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Book & Complete NTMI Medical Fitness Test",
+        "description": "Book a slot at appointment.ntmi.lk (or visit an NTMI branch) with your original NIC/Passport. Complete vision, hearing, and physical evaluations to receive your Medical Certificate (valid 6 months).",
+        "where": "National Transport Medical Institute (NTMI) / appointment.ntmi.lk"
+      },
+      {
+        "step_number": 2,
+        "title": "Register at DMT & Sit the Written Test",
+        "description": "Book an appointment via dmt.gov.lk and submit your NIC, Birth Certificate, and NTMI Medical Certificate at DMT Werahera or your district DMT office. Pass the multiple-choice test (~40 questions, typically 75% pass mark) on road signs and traffic rules.",
+        "where": "DMT Werahera / District DMT Office"
+      },
+      {
+        "step_number": 3,
+        "title": "Practice with Your Learner Permit (Min. 3 Months)",
+        "description": "After passing the written test, receive your Learner Permit (valid 18 months). Practice driving accompanied by a qualified full-licence holder (or registered driving school) for at least 3 months.",
+        "where": "Registered Driving School / Public Roads (accompanied)"
+      },
+      {
+        "step_number": 4,
+        "title": "Face the Practical Driving Trial (Age 18+)",
+        "description": "Book and attend the DMT yard test (parking, reversing, turns) and road test once you are at least 18 years old and have completed the 3-month learner period.",
+        "where": "DMT Testing Ground"
+      },
+      {
+        "step_number": 5,
+        "title": "Receive Temporary & Permanent Licence",
+        "description": "Upon passing, a temporary driving licence is issued immediately while your permanent driving licence card is processed and mailed to your registered address.",
+        "where": "DMT Counter / Postal Delivery"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "dl-nic",
+        "item": "Original National Identity Card (NIC) or valid Passport containing NIC number",
+        "required": true,
+        "condition": "Police entries for lost IDs or GN slips are generally not accepted at NTMI",
+        "source_title": "NTMI & DMT Applicant Guidelines",
+        "source_url": "https://dmt.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "dl-birth-cert",
+        "item": "Original Birth Certificate (or true copy certified by Additional District Registrar)",
+        "required": true,
+        "condition": "Required during DMT registration",
+        "source_title": "Department of Motor Traffic – New Licence",
+        "source_url": "https://dmt.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "dl-ntmi-med",
+        "item": "NTMI Medical Fitness Certificate (issued within the past 6 months)",
+        "required": true,
+        "condition": "Must be obtained in person from NTMI before DMT registration",
+        "source_title": "National Transport Medical Institute (NTMI)",
+        "source_url": "https://appointment.ntmi.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "dl-appointment",
+        "item": "Online appointment confirmation (NTMI / DMT portal booking)",
+        "required": false,
+        "condition": "Recommended/required depending on branch queue rules",
+        "source_title": "DMT Online Appointments",
+        "source_url": "https://dmt.gov.lk",
+        "last_verified": "2026-12-03"
+      }
+    ],
+    "uncertainty_notes": [
+      "Exact DMT fee schedules and card-printing turnaround times vary by vehicle class (light vs. heavy) and branch; verify current fees directly on dmt.gov.lk.",
+      "Do not rely on unofficial third-party booking sites if temporarily offline; use appointment.ntmi.lk and dmt.gov.lk."
+    ],
+    "source_links": [
+      {"label": "Department of Motor Traffic (DMT)", "url": "https://dmt.gov.lk"},
+      {"label": "National Transport Medical Institute (NTMI) Appointments", "url": "https://appointment.ntmi.lk"}
+    ]
+  },
+  {
+    "id": "birth-certificate",
+    "category": "Identity & Civil Status",
+    "title": {
+      "en": "Birth Certificate – New Registration & Certified Copy (e-BMD)",
+      "si": "උප්පැන්න සහතිකය – නව ලියාපදිංචිය සහ සහතික කළ පිටපත් (e-BMD)",
+      "ta": "பிறப்புச் சான்றிதழ் – புதிய பதிவு மற்றும் சான்றளிக்கப்பட்ட நகல் (e-BMD)"
+    },
+    "summary": {
+      "en": "Register a newborn birth through the Registrar General's Department (Form CR1) or order certified copies of existing birth certificates online via the e-BMD portal.",
+      "si": "නව උපතක් ලියාපදිංචි කිරීම හෝ පවතින උප්පැන්න සහතිකයේ සහතික කළ පිටපතක් e-BMD මාර්ගගත පද්ධතියෙන් ලබා ගැනීම.",
+      "ta": "புதிய பிறப்பைப் பதிவு செய்தல் அல்லது e-BMD இணையதளம் மூலம் சான்றளிக்கப்பட்ட பிறப்புச் சான்றிதழ் நகல்களைப் பெறுதல்."
+    },
+    "authority": "Registrar General's Department (RGD)",
+    "official_url": "https://rgd.gov.lk",
+    "last_verified": "2026-12-03",
+    "estimated_timeline": "New registration via hospital/DS; Online e-BMD copy processing varies by Divisional Secretariat",
+    "fee_summary": "Official stamp/copy fees apply per Divisional Secretariat / e-BMD schedule (check online.ebmd.rgd.gov.lk)",
+    "keywords": ["birth certificate", "rgd", "ebmd", "e-bmd", "cr1", "b6", "civil registration", "උප්පැන්න", "பிறப்புச் சான்றிதழ்"],
+    "eligibility": [
+      "For new births: Father, mother, person present at birth, or legal guardian may notify and register.",
+      "For certified copies: Citizens requesting copies of registered birth, marriage, or death records held in Divisional Secretariat registries."
+    ],
+    "fees": [
+      {"item": "Certified copy request via e-BMD / Divisional Secretariat", "amount": "Nominal statutory fee + courier/post charges if delivered (check online.ebmd.rgd.gov.lk)"}
+    ],
+    "deadlines_and_validity": [
+      "Normal birth registration should be completed within 3 months of birth using Form CR1.",
+      "Late registrations after 3 months require additional declaration forms (e.g., Form B6) and supporting verification."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Determine Request Type (New Birth vs. Certified Copy)",
+        "description": "For a newborn, gather hospital medical proof of birth and Form CR1. For an existing record copy, collect the District, DS Division, Date of Birth, and Certificate Number (if known).",
+        "where": "rgd.gov.lk / Divisional Secretariat"
+      },
+      {
+        "step_number": 2,
+        "title": "Submit via Divisional Secretariat or e-BMD Portal",
+        "description": "New births are registered with the local Births & Deaths Registrar / Divisional Secretariat. Certified copies can be requested online at online.ebmd.rgd.gov.lk or in person at the relevant DS office.",
+        "where": "online.ebmd.rgd.gov.lk / Divisional Secretariat"
+      },
+      {
+        "step_number": 3,
+        "title": "Provide Supporting ID & Pay Copy Fee",
+        "description": "Present parents' NICs and Marriage Certificate for new registrations, or pay the e-BMD fee online for copy requests.",
+        "where": "Online Payment / DS Counter"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "bc-cr1",
+        "item": "Completed Form CR1 (or Form B6 declaration if registering after 3 months)",
+        "required": false,
+        "condition": "Required for new birth registration only",
+        "source_title": "Registrar General's Department – Birth Registration",
+        "source_url": "https://rgd.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "bc-hospital-proof",
+        "item": "Hospital birth report / medical proof of birth",
+        "required": false,
+        "condition": "Required for new birth registration",
+        "source_title": "Registrar General's Department – Birth Registration",
+        "source_url": "https://rgd.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "bc-parents-docs",
+        "item": "Parents' Marriage Certificate and NICs / Passports",
+        "required": false,
+        "condition": "Required for new birth registration",
+        "source_title": "Registrar General's Department – Birth Registration",
+        "source_url": "https://rgd.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "bc-ebmd-details",
+        "item": "Registration details (District, Divisional Secretariat, Date of Birth, Child & Mother's names)",
+        "required": true,
+        "condition": "Needed to locate records for certified copies via e-BMD",
+        "source_title": "RGD e-BMD Online Portal",
+        "source_url": "https://online.ebmd.rgd.gov.lk",
+        "last_verified": "2026-12-03"
+      }
+    ],
+    "uncertainty_notes": [
+      "Older birth registries may not yet be digitized in e-BMD; if an online record cannot be found, you must visit the Divisional Secretariat where the birth was originally registered.",
+      "Exact e-BMD copy and delivery fees should be confirmed on online.ebmd.rgd.gov.lk."
+    ],
+    "source_links": [
+      {"label": "Registrar General's Department (RGD)", "url": "https://rgd.gov.lk"},
+      {"label": "RGD e-BMD Online Copy Portal", "url": "https://online.ebmd.rgd.gov.lk"}
+    ]
+  },
+  {
+    "id": "business-registration",
+    "category": "Business & Commerce",
+    "title": {
+      "en": "Company Registration (Private Limited via eROC)",
+      "si": "සමාගම් ලියාපදිංචිය (eROC හරහා පෞද්ගලික සීමිත සමාගම)",
+      "ta": "நிறுவனப் பதிவு (eROC மூலம் தனியார் வரையறுக்கப்பட்ட நிறுவனம்)"
+    },
+    "summary": {
+      "en": "Reserve a company name and incorporate a Private Limited Company in Sri Lanka online through the Department of Registrar of Companies (eROC portal).",
+      "si": "සමාගම් රෙජිස්ට්‍රාර් දෙපාර්තමේන්තුවේ eROC පද්ධතිය හරහා සමාගම් නාමය වෙන් කර පෞද්ගලික සමාගමක් ලියාපදිංචි කිරීම.",
+      "ta": "கம்பெனிகள் பதிவாளர் திணைக்களத்தின் eROC தளம் மூலம் நிறுவனப் பெயரை முன்பதிவு செய்து பதிவு செய்தல்."
+    },
+    "authority": "Department of Registrar of Companies (DRC)",
+    "official_url": "https://drc.gov.lk",
+    "last_verified": "2026-12-03",
+    "estimated_timeline": "Name approval & incorporation typically processed digitally via eROC within a few working days",
+    "fee_summary": "Government name reservation, incorporation & stamp duty fees payable online via eROC (check eroc.drc.gov.lk)",
+    "keywords": ["business registration", "company", "drc", "eroc", "private limited", "form 1", "form 18", "form 19", "articles", "ව්‍යාපාර ලියාපදිංචි", "நிறுவனப் பதிவு"],
+    "eligibility": [
+      "At least 1 Director and 1 Shareholder (the same person may hold both roles).",
+      "Must have a registered office address in Sri Lanka.",
+      "Requires a qualified/licensed Company Secretary where applicable under the Companies Act."
+    ],
+    "fees": [
+      {"item": "Name reservation, incorporation & statutory stamp duties", "amount": "Payable by credit/debit card on eroc.drc.gov.lk (verify latest tariff schedule on drc.gov.lk)"}
+    ],
+    "deadlines_and_validity": [
+      "Reserved company names remain valid for a limited statutory reservation window on eROC.",
+      "Public notice of incorporation must be published within 30 working days after registration."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Search & Reserve Company Name on eROC",
+        "description": "Create an eROC account at eroc.drc.gov.lk, check name availability, and submit a name reservation request.",
+        "where": "eroc.drc.gov.lk"
+      },
+      {
+        "step_number": 2,
+        "title": "Prepare Statutory Forms & Articles",
+        "description": "Complete Form 1 (Registration), Form 18 (Director consent), Form 19 (Secretary consent), Articles of Association (PDF), and Beneficial Ownership forms (e.g., BO1/BO5).",
+        "where": "eROC Portal / Company Secretary"
+      },
+      {
+        "step_number": 3,
+        "title": "Upload PDFs & Pay Incorporation Fees",
+        "description": "Upload signed PDF documents on eROC and complete digital fee payment.",
+        "where": "eroc.drc.gov.lk"
+      },
+      {
+        "step_number": 4,
+        "title": "Receive Certificate & Publish Public Notice",
+        "description": "Download the digital Certificate of Incorporation upon approval and give public notice of incorporation within 30 working days.",
+        "where": "eROC / Gazette & Newspapers"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "br-form1",
+        "item": "Form 1 – Application for Registration of a Company",
+        "required": true,
+        "condition": "Uploaded as signed PDF via eROC",
+        "source_title": "Department of Registrar of Companies – eROC Incorporation",
+        "source_url": "https://eroc.drc.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "br-form18",
+        "item": "Form 18 – Consent and Certificate of each Director",
+        "required": true,
+        "condition": "Signed by every named director",
+        "source_title": "Department of Registrar of Companies – Statutory Forms",
+        "source_url": "https://drc.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "br-form19",
+        "item": "Form 19 – Consent and Certificate of Secretary",
+        "required": true,
+        "condition": "Signed by the appointed Company Secretary",
+        "source_title": "Department of Registrar of Companies – Statutory Forms",
+        "source_url": "https://drc.gov.lk",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "br-articles",
+        "item": "Articles of Association (PDF format) and Beneficial Ownership (BO) declarations",
+        "required": true,
+        "condition": "Required for eROC submission",
+        "source_title": "Department of Registrar of Companies – eROC Portal",
+        "source_url": "https://eroc.drc.gov.lk",
+        "last_verified": "2026-12-03"
+      }
+    ],
+    "uncertainty_notes": [
+      "Note the difference between a Private Limited Company (registered centrally at DRC via eROC) and a Sole Proprietorship / Partnership Business Name (registered at your local Divisional Secretariat).",
+      "Confirm current eROC stamp duty and statutory form fees directly on drc.gov.lk before filing."
+    ],
+    "source_links": [
+      {"label": "Department of Registrar of Companies (DRC)", "url": "https://drc.gov.lk"},
+      {"label": "eROC Online Portal", "url": "https://eroc.drc.gov.lk"}
+    ]
+  },
+  {
+    "id": "police-clearance",
+    "category": "Legal & Security",
+    "title": {
+      "en": "Police Clearance Certificate (PCC)",
+      "si": "පොලිස් නිෂ්කාශන සහතිකය (Police Clearance)",
+      "ta": "காவல்துறை நன்னடத்தைச் சான்றிதழ் (Police Clearance)"
+    },
+    "summary": {
+      "en": "Apply online through the Sri Lanka Police e-Services portal for a Police Clearance Certificate needed for employment, migration, or overseas travel.",
+      "si": "විදේශ ගමන්, රැකියා හෝ සංක්‍රමණ කටයුතු සඳහා ශ්‍රී ලංකා පොලිස් මාර්ගගත පද්ධතියෙන් පොලිස් නිෂ්කාශන සහතිකය ලබා ගැනීම.",
+      "ta": "வேலைவாய்ப்பு, குடியேற்றம் அல்லது வெளிநாட்டுப் பயணத்திற்காக இலங்கை காவல்துறை இணைய சேவை மூலம் சான்றிதழ் பெறுதல்."
+    },
+    "authority": "Sri Lanka Police",
+    "official_url": "https://eservices.police.lk/ClearanceCertificate/home.action",
+    "last_verified": "2026-12-03",
+    "estimated_timeline": "Typically ~14 working days after valid online submission and payment verification",
+    "fee_summary": "LKR 5,000 (local/overseas report via online portal; consular charges may apply abroad)",
+    "keywords": ["police clearance", "pcc", "police certificate", "character certificate", "පොලිස් නිෂ්කාශන", "காவல்துறை சான்றிதழ்"],
+    "eligibility": [
+      "Sri Lankan citizens (aged 16+ require NIC) or eligible foreign nationals who resided in Sri Lanka requiring background clearance.",
+      "Applicants residing abroad may also apply via the online portal or relevant Sri Lankan Embassy/High Commission."
+    ],
+    "fees": [
+      {"item": "Police Clearance Report (online portal)", "amount": "LKR 5,000.00 (payable via VISA, MasterCard, Amex, or e-cash)"}
+    ],
+    "deadlines_and_validity": [
+      "Online application session has a 20-minute time limit to complete and submit payment.",
+      "Typical processing is around 14 working days after payment verification.",
+      "Unclear scans or mismatched personal data can lead to rejection without refund."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Prepare Clear PDF Scans (Under 250 KB Each)",
+        "description": "Scan both sides of your NIC, Birth Certificate, Passport bio/all-countries/observation pages, and any Affidavit (if names differ) as crisp PDF files under 250 KB each.",
+        "where": "Applicant Preparation"
+      },
+      {
+        "step_number": 2,
+        "title": "Complete Online Form Within 20 Minutes",
+        "description": "Open the Sri Lanka Police e-Services Clearance Certificate portal, enter exact residential history and personal details matching your documents, and upload the PDFs.",
+        "where": "eservices.police.lk/ClearanceCertificate/home.action"
+      },
+      {
+        "step_number": 3,
+        "title": "Pay Fee & Track Application",
+        "description": "Pay the online fee securely and retain the reference number. Processing typically takes ~14 working days.",
+        "where": "Sri Lanka Police e-Services Portal"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "pcc-nic",
+        "item": "Clear scan of both front and back of Sri Lankan NIC (PDF under 250 KB)",
+        "required": true,
+        "condition": "Mandatory for Sri Lankan citizens over 16 years old",
+        "source_title": "Sri Lanka Police e-Services – Clearance Certificate Guidelines",
+        "source_url": "https://eservices.police.lk/ClearanceCertificate/home.action",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "pcc-passport",
+        "item": "Passport scans (bio-data page, all-countries page, and alteration/observation pages)",
+        "required": true,
+        "condition": "Required for overseas clearance requests",
+        "source_title": "Sri Lanka Police e-Services – Clearance Certificate Guidelines",
+        "source_url": "https://eservices.police.lk/ClearanceCertificate/home.action",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "pcc-birth-cert",
+        "item": "Clear scan of front and back of Birth Certificate",
+        "required": true,
+        "condition": "Must be legible",
+        "source_title": "Sri Lanka Police e-Services – Clearance Certificate Guidelines",
+        "source_url": "https://eservices.police.lk/ClearanceCertificate/home.action",
+        "last_verified": "2026-12-03"
+      },
+      {
+        "id": "pcc-affidavit",
+        "item": "Sworn Affidavit + supporting proof (e.g., driving licence)",
+        "required": false,
+        "condition": "Required only if there is any name discrepancy between your NIC and Passport",
+        "source_title": "Sri Lanka Police e-Services – Name Discrepancy Rule",
+        "source_url": "https://eservices.police.lk/ClearanceCertificate/home.action",
+        "last_verified": "2026-12-03"
+      }
+    ],
+    "uncertainty_notes": [
+      "Applications with blurry document scans or mismatched name/address details may be rejected without a refund.",
+      "Consular fees and processing times differ when applying through an overseas Sri Lankan Embassy."
+    ],
+    "source_links": [
+      {"label": "Sri Lanka Police e-Services Clearance Portal", "url": "https://eservices.police.lk/ClearanceCertificate/home.action"}
+    ]
+  }
+]
