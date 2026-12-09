@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
+  Check,
+  Copy,
   ExternalLink,
   Info,
   Mic,
@@ -15,29 +17,120 @@ import { SERVICE_VISUALS } from "../utils/serviceVisuals";
 
 const SUGGESTED_QUESTIONS = {
   en: [
-    "How do I apply for my first National Identity Card (NIC) and what are the fees?",
+    "How do I register online for a free Sri Lankan TIN number (18+)?",
     "What documents and fees are needed for a Sri Lanka Passport (One-Day vs Normal)?",
-    "What are the steps to get a new Driving Licence and NTMI medical?",
-    "How do I apply for a Sri Lanka Police Clearance Certificate online?",
+    "How do I renew my Vehicle Revenue Licence online via eRL 2.0?",
+    "How do I get an official G.C.E. O/L or A/L certificate copy from doenets.lk?",
   ],
   si: [
-    "පළමු වරට ජාතික හැඳුනුම්පත (NIC) සඳහා අයදුම් කරන්නේ කෙසේද?",
+    "වයස 18 සම්පූර්ණ වූ පසු නොමිලේ TIN අංකයක් මාර්ගගතව ලබා ගන්නේ කෙසේද?",
     "ශ්‍රී ලංකා විදේශ ගමන් බලපත්‍රය සඳහා අවශ්‍ය ලියකියවිලි සහ ගාස්තු මොනවාද?",
-    "නව රියදුරු බලපත්‍රයක් සහ NTMI වෛද්‍ය සහතිකය ලබා ගන්නේ කෙසේද?",
+    "eRL 2.0 මගින් වාහන ආදායම් බලපත්‍රය අලුත් කරන්නේ කෙසේද?",
+    "ග්‍රාම නිලධාරී පදිංචි සහතිකයක් ලබා ගැනීමට අවශ්‍ය ලියකියවිලි මොනවාද?",
   ],
   ta: [
-    "முதல் முறையாக தேசிய அடையாள அட்டை (NIC) பெற விண்ணப்பிப்பது எப்படி?",
+    "இலங்கையில் இலவச TIN எண் இணையவழியில் பதிவு செய்வது எப்படி?",
     "இலங்கை கடவுச்சீட்டு (Passport) பெற தேவையான ஆவணங்கள் மற்றும் கட்டணங்கள் என்ன?",
-    "புதிய சாரதி அனுமதிப்பத்திரம் மற்றும் NTMI மருத்துவச் சான்றிதழ் பெறுவது எப்படி?",
+    "eRL 2.0 மூலம் வாகன வருமான உரிமத்தை புதுப்பிப்பது எப்படி?",
+    "கிராம அலுவலர் வதிவிடச் சான்றிதழ் பெற என்ன ஆவணங்கள் தேவை?",
   ],
 };
 
 const QUICK_VISUAL_TOPICS = [
-  { id: "nic-application", label: "NIC Card" },
+  { id: "tin-registration", label: "TIN (Free 18+)" },
   { id: "sri-lanka-passport", label: "Passport" },
-  { id: "driving-licence", label: "Driving Licence" },
-  { id: "police-clearance", label: "Police Clearance" },
+  { id: "vehicle-revenue-licence", label: "Revenue Licence" },
+  { id: "exam-certificate-verification", label: "O/L & A/L Certs" },
 ];
+
+/**
+ * Lightweight, safe Markdown-to-JSX renderer for Gemini responses
+ * (handles headings, **bold**, *italic*, [links](url), bullet & numbered lists).
+ */
+function renderInline(text) {
+  const tokenRe = /(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)]+\)|\*[^*]+\*)/g;
+  const parts = text.split(tokenRe);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-bold text-civic-navy">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={i} className="italic text-slate-700">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    if (linkMatch) {
+      return (
+        <a
+          key={i}
+          href={linkMatch[2]}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-civic-blue underline decoration-blue-300 underline-offset-2 hover:text-civic-teal"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
+function FormattedAnswer({ text }) {
+  const lines = (text || "").split("\n");
+  return (
+    <div className="space-y-1.5 text-sm leading-relaxed text-slate-800">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return <div key={idx} className="h-1" />;
+        if (line === "---" || line === "***") {
+          return <hr key={idx} className="my-2 border-slate-200/80" />;
+        }
+        if (line.startsWith("### ")) {
+          return (
+            <h4 key={idx} className="pt-2 text-sm font-extrabold text-civic-navy">
+              {renderInline(line.slice(4))}
+            </h4>
+          );
+        }
+        if (line.startsWith("## ")) {
+          return (
+            <h3 key={idx} className="pt-2 text-base font-extrabold text-civic-navy">
+              {renderInline(line.slice(3))}
+            </h3>
+          );
+        }
+        if (/^[-*•]\s+/.test(line)) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-1">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-civic-teal" />
+              <p className="flex-1">{renderInline(line.replace(/^[-*•]\s+/, ""))}</p>
+            </div>
+          );
+        }
+        const numMatch = line.match(/^(\d+)\.\s+(.*)$/);
+        if (numMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-1">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-civic-navy/10 text-[11px] font-bold text-civic-navy">
+                {numMatch[1]}
+              </span>
+              <p className="flex-1">{renderInline(numMatch[2])}</p>
+            </div>
+          );
+        }
+        return <p key={idx}>{renderInline(line)}</p>;
+      })}
+    </div>
+  );
+}
 
 export default function AssistantChat({
   language,
@@ -52,6 +145,7 @@ export default function AssistantChat({
   const [error, setError] = useState("");
   const [messages, setMessages] = useState([]);
   const [listening, setListening] = useState(false);
+  const [copiedIdx, setCopiedIdx] = useState(null);
 
   const handleAsk = async (promptText) => {
     const q = (promptText ?? question).trim();
@@ -108,6 +202,14 @@ export default function AssistantChat({
     window.speechSynthesis.speak(utter);
   };
 
+  const copyAnswer = (text, idx) => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedIdx(idx);
+      setTimeout(() => setCopiedIdx(null), 1800);
+    });
+  };
+
   const suggestions = SUGGESTED_QUESTIONS[language] || SUGGESTED_QUESTIONS.en;
 
   return (
@@ -121,7 +223,7 @@ export default function AssistantChat({
             <div>
               <h2 className="text-lg font-bold text-civic-navy">{t.tabs.assistant}</h2>
               <p className="text-xs text-slate-500">
-                Grounded in curated official Sri Lankan sources • Answers only from verified evidence
+                Grounded in 10 curated official Sri Lankan services • Answers only from verified evidence
               </p>
             </div>
           </div>
@@ -225,19 +327,36 @@ export default function AssistantChat({
                         : "Grounded in Official Sources"}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => speakText(msg.data.answer)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-civic-teal/50 hover:bg-teal-50 hover:text-civic-navy"
-                  >
-                    <Volume2 className="h-3.5 w-3.5 text-civic-teal" />
-                    {t.voiceSpeak}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => copyAnswer(msg.data.answer, idx)}
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-civic-teal/50 hover:bg-teal-50 hover:text-civic-navy"
+                    >
+                      {copiedIdx === idx ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5 text-slate-500" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => speakText(msg.data.answer)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-civic-teal/50 hover:bg-teal-50 hover:text-civic-navy"
+                    >
+                      <Volume2 className="h-3.5 w-3.5 text-civic-teal" />
+                      {t.voiceSpeak}
+                    </button>
+                  </div>
                 </div>
 
-                <div className="whitespace-pre-line text-sm leading-relaxed text-slate-800">
-                  {msg.data.answer}
-                </div>
+                <FormattedAnswer text={msg.data.answer} />
 
                 {msg.data.uncertainty_warning && (
                   <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-900">

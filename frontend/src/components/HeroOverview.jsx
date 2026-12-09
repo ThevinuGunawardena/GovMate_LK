@@ -2,8 +2,8 @@ import React from "react";
 import {
   ArrowRight,
   BookOpen,
-  CheckSquare,
   FileText,
+  Layers,
   MessageSquare,
   ShieldCheck,
   Sparkles,
@@ -13,10 +13,10 @@ import { HERO_VISUAL } from "../utils/serviceVisuals";
 export default function HeroOverview({ t, onSelectTab }) {
   const highlights = [
     {
-      icon: MessageSquare,
-      label: "EN • සිංහල • தமிழ் RAG",
-      sub: "Tri-lingual official Q&A",
-      tab: "assistant",
+      icon: Layers,
+      label: "Life Journeys & Estimator",
+      sub: "Roadmaps & LKR fee calculator",
+      tab: "journeys",
     },
     {
       icon: FileText,
@@ -26,15 +26,15 @@ export default function HeroOverview({ t, onSelectTab }) {
     },
     {
       icon: BookOpen,
-      label: "Curated .gov.lk Sources",
-      sub: "6 verified civic services",
+      label: "10 Curated .gov.lk Services",
+      sub: "NIC, TIN, eRL, Passport & more",
       tab: "directory",
     },
     {
-      icon: CheckSquare,
-      label: "Printable Checklists",
-      sub: "Required vs conditional rules",
-      tab: "checklist",
+      icon: MessageSquare,
+      label: "EN • සිංහල • தமிழ் RAG",
+      sub: "Tri-lingual official Q&A",
+      tab: "assistant",
     },
   ];
 
@@ -74,19 +74,19 @@ export default function HeroOverview({ t, onSelectTab }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => onSelectTab("reader")}
+              onClick={() => onSelectTab("journeys")}
               className="shimmer-btn group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-teal-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:from-teal-300 hover:to-emerald-300 hover:shadow-teal-400/40"
             >
-              <FileText className="h-4 w-4" />
+              <Layers className="h-4 w-4" />
               {t.startDemoBtn}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
             <button
               type="button"
-              onClick={() => onSelectTab("directory")}
+              onClick={() => onSelectTab("reader")}
               className="group inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/20"
             >
-              <BookOpen className="h-4 w-4 text-teal-300" />
+              <FileText className="h-4 w-4 text-teal-300" />
               {t.browseServicesBtn}
             </button>
           </div>

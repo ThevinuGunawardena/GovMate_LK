@@ -1,10 +1,19 @@
 import React, { useEffect, useState } from "react";
-import { BookOpen, CheckSquare, Compass, FileText, MessageSquare, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  CheckSquare,
+  Compass,
+  FileText,
+  Layers,
+  MessageSquare,
+  Sparkles,
+} from "lucide-react";
 import { api } from "./api/client";
 import ApplicationGuide from "./components/ApplicationGuide";
 import AssistantChat from "./components/AssistantChat";
 import ChecklistGenerator from "./components/ChecklistGenerator";
 import HeroOverview from "./components/HeroOverview";
+import LifeJourneysAndCalculator from "./components/LifeJourneysAndCalculator";
 import Navbar from "./components/Navbar";
 import ResponsibleAIBanner from "./components/ResponsibleAIBanner";
 import ServiceDirectory from "./components/ServiceDirectory";
@@ -53,6 +62,7 @@ export default function App() {
 
   const navTabs = [
     { id: "assistant", label: t.tabs.assistant, icon: MessageSquare },
+    { id: "journeys", label: t.tabs.journeys, icon: Layers, highlight: true },
     { id: "reader", label: t.tabs.reader, icon: FileText },
     { id: "directory", label: t.tabs.directory, icon: BookOpen },
     { id: "guide", label: t.tabs.guide, icon: Compass },
@@ -103,6 +113,17 @@ export default function App() {
                   }`}
                 />
                 <span>{tab.label}</span>
+                {tab.highlight && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${
+                      active
+                        ? "bg-amber-400/25 text-amber-200 ring-1 ring-amber-300/40"
+                        : "bg-amber-100 text-amber-800"
+                    }`}
+                  >
+                    New
+                  </span>
+                )}
               </button>
             );
           })}
@@ -117,6 +138,15 @@ export default function App() {
               selectedServiceId={selectedServiceId}
               documentContext={documentContext}
               onOpenServiceGuide={handleOpenGuide}
+              onOpenChecklist={handleOpenChecklist}
+            />
+          )}
+
+          {activeTab === "journeys" && (
+            <LifeJourneysAndCalculator
+              language={language}
+              t={t}
+              onOpenGuide={handleOpenGuide}
               onOpenChecklist={handleOpenChecklist}
             />
           )}
@@ -187,7 +217,7 @@ export default function App() {
               Google Gemini
             </span>
             <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700 ring-1 ring-slate-200/70">
-              EN • සිංහල • தமிழ்
+              10 Verified Services
             </span>
             <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-800 ring-1 ring-amber-200/70">
               DevFest Sri Lanka

@@ -1,6 +1,6 @@
 /**
  * Visual metadata (bespoke illustrations, gradient accents, and badge colors)
- * for Sri Lankan public services and sample documents.
+ * for all 10 Sri Lankan public services and sample documents.
  */
 
 export const HERO_VISUAL = "/images/hero-colombo.jpg";
@@ -48,6 +48,34 @@ export const SERVICE_VISUALS = {
     badge: "bg-indigo-500/20 text-indigo-100 ring-indigo-300/40",
     accentBorder: "hover:border-indigo-400/60",
     shortLabel: "SL Police • Security",
+  },
+  "tin-registration": {
+    image: "/images/service-tin.jpg",
+    gradient: "from-civic-navy via-teal-900 to-amber-800",
+    badge: "bg-amber-500/25 text-amber-100 ring-amber-300/40",
+    accentBorder: "hover:border-amber-400/60",
+    shortLabel: "IRD • Tax & Finance",
+  },
+  "vehicle-revenue-licence": {
+    image: "/images/service-erl.jpg",
+    gradient: "from-slate-900 via-emerald-900 to-cyan-900",
+    badge: "bg-cyan-500/20 text-cyan-100 ring-cyan-300/40",
+    accentBorder: "hover:border-cyan-400/60",
+    shortLabel: "eRL 2.0 • Transport",
+  },
+  "grama-niladhari-certificate": {
+    image: "/images/service-gn.jpg",
+    gradient: "from-civic-navy via-amber-900 to-teal-900",
+    badge: "bg-orange-500/20 text-orange-100 ring-orange-300/40",
+    accentBorder: "hover:border-orange-400/60",
+    shortLabel: "MoHA • GN Office",
+  },
+  "exam-certificate-verification": {
+    image: "/images/service-exam.jpg",
+    gradient: "from-indigo-950 via-civic-navy to-teal-900",
+    badge: "bg-violet-500/20 text-violet-100 ring-violet-300/40",
+    accentBorder: "hover:border-violet-400/60",
+    shortLabel: "DoE • Education",
   },
 };
 
