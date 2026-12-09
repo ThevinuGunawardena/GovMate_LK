@@ -39,23 +39,40 @@ LANGUAGE_NAMES: Dict[LanguageCode, str] = {
 }
 
 
-def _call_gemini_text(settings: Settings, prompt: str) -> Optional[str]:
-    """Call Google Gemini API via google-genai SDK. Returns None on missing key or error."""
+def _candidate_models(settings: Settings) -> List[str]:
+    """Return ordered unique Gemini model candidates (primary, then fallback)."""
+    models: List[str] = []
+    for candidate in (settings.gemini_model, settings.gemini_fallback_model):
+        cleaned = (candidate or "").strip()
+        if cleaned and cleaned not in models:
+            models.append(cleaned)
+    return models
+
+
+def _generate_with_fallback(settings: Settings, contents: Any) -> Optional[str]:
+    """Call Google Gemini API across candidate models until one returns text."""
     if not settings.gemini_configured:
         return None
-    try:
-        from google import genai  # type: ignore
+    from google import genai  # type: ignore
 
-        client = genai.Client(api_key=settings.gemini_api_key)
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
-        )
-        text = getattr(response, "text", None)
-        return text.strip() if text else None
-    except Exception as exc:  # pragma: no cover - network/API error fallback
-        logger.warning("Gemini API call failed; falling back to grounded response: %s", exc)
-        return None
+    client = genai.Client(api_key=settings.gemini_api_key)
+    for model_name in _candidate_models(settings):
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=contents,
+            )
+            text = getattr(response, "text", None)
+            if text and text.strip():
+                return text.strip()
+        except Exception as exc:  # pragma: no cover - network/API quota fallback
+            logger.warning("Gemini model '%s' failed; trying next fallback: %s", model_name, exc)
+    return None
+
+
+def _call_gemini_text(settings: Settings, prompt: str) -> Optional[str]:
+    """Call Google Gemini API via google-genai SDK. Returns None on missing key or error."""
+    return _generate_with_fallback(settings, prompt)
 
 
 def _call_gemini_multimodal(
@@ -67,21 +84,10 @@ def _call_gemini_multimodal(
     """Call Gemini multimodal API with uploaded PDF or image bytes."""
     if not settings.gemini_configured:
         return None
-    try:
-        from google import genai  # type: ignore
-        from google.genai import types  # type: ignore
+    from google.genai import types  # type: ignore
 
-        client = genai.Client(api_key=settings.gemini_api_key)
-        part = types.Part.from_bytes(data=file_bytes, mime_type=mime_type)
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=[part, prompt],
-        )
-        text = getattr(response, "text", None)
-        return text.strip() if text else None
-    except Exception as exc:  # pragma: no cover - network/API error fallback
-        logger.warning("Gemini multimodal call failed; falling back to local extractor: %s", exc)
-        return None
+    part = types.Part.from_bytes(data=file_bytes, mime_type=mime_type)
+    return _generate_with_fallback(settings, [part, prompt])
 
 
 def generate_grounded_answer(
