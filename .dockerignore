@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+backend/.env
+frontend/.env
+backend/.venv
+backend/__pycache__
+backend/**/__pycache__
+backend/.pytest_cache
+backend/local_data
+backend/tmp_uploads
+frontend/node_modules
+frontend/dist
+GovMate_LK_Demo.mp4
+GovMate_LK_Architecture.png
+GovMate_LK_Project_Plan.pdf
+GovMateLKlogo.png
