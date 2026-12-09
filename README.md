@@ -46,7 +46,7 @@ flowchart LR
 
 - **Frontend:** React 18, Vite, Tailwind CSS, Lucide Icons
 - **Backend:** Python FastAPI, Pydantic, `pypdf`, ReportLab
-- **AI:** Google Gemini API (`google-genai`, default `gemini-2.5-flash`) for multilingual synthesis and multimodal PDF/image form understanding (with a strictly grounded retrieval fallback when `GEMINI_API_KEY` is unset)
+- **AI:** Google Gemini API (`google-genai`, default `gemini-3.5-flash`) for multilingual synthesis and multimodal PDF/image form understanding (with a strictly grounded retrieval fallback when `GEMINI_API_KEY` is unset)
 - **Data & Persistence:** Curated official `.gov.lk` service knowledge base + optional Firebase Firestore checklist persistence (graceful local JSON fallback when Firebase credentials are not provided)
 
 ---
