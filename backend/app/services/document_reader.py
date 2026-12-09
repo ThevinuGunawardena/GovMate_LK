@@ -1,7 +1,9 @@
 """Smart Document Reader service with automatic temporary file deletion."""
 
 import logging
+import os
 import re
+import tempfile
 import uuid
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -97,7 +99,11 @@ def analyze_document_bytes(
     language: LanguageCode = "en",
 ) -> DocumentAnalysisResponse:
     """Save uploaded bytes to a transient temp file, analyze, and ALWAYS delete the temp file."""
-    tmp_dir = settings.base_dir / "tmp_uploads"
+    tmp_dir = (
+        Path(tempfile.gettempdir()) / "govmate_tmp_uploads"
+        if os.environ.get("VERCEL")
+        else settings.base_dir / "tmp_uploads"
+    )
     tmp_dir.mkdir(parents=True, exist_ok=True)
     ext = Path(filename).suffix.lower() or ".bin"
     temp_path = tmp_dir / f"{uuid.uuid4().hex}{ext}"

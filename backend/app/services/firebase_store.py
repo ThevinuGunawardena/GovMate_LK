@@ -2,6 +2,8 @@
 
 import json
 import logging
+import os
+import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,7 +37,11 @@ def save_checklist_progress(
         except Exception as exc:
             logger.warning("Firestore write failed; using local fallback: %s", exc)
 
-    store_dir = settings.base_dir / "local_data"
+    store_dir = (
+        Path(tempfile.gettempdir()) / "govmate_local_data"
+        if os.environ.get("VERCEL")
+        else settings.base_dir / "local_data"
+    )
     store_dir.mkdir(parents=True, exist_ok=True)
     store_file = store_dir / "saved_checklists.json"
     existing: list = []
