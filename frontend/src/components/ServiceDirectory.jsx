@@ -8,6 +8,8 @@ const CATEGORIES = [
   "Identity & Civil Status",
   "Travel & Immigration",
   "Transport & Licensing",
+  "Tax & Finance",
+  "Education & Examinations",
   "Business & Commerce",
   "Legal & Security",
 ];
