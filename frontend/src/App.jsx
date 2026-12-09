@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BookOpen, CheckSquare, Compass, FileText, MessageSquare } from "lucide-react";
+import { BookOpen, CheckSquare, Compass, FileText, MessageSquare, Sparkles } from "lucide-react";
 import { api } from "./api/client";
 import ApplicationGuide from "./components/ApplicationGuide";
 import AssistantChat from "./components/AssistantChat";
@@ -60,7 +60,13 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="relative min-h-screen overflow-x-clip text-slate-900">
+      {/* Subtle decorative ambient background blurs */}
+      <div className="no-print pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="animate-float-slow absolute -left-32 top-32 h-96 w-96 rounded-full bg-teal-300/15 blur-3xl" />
+        <div className="animate-float absolute -right-32 top-80 h-96 w-96 rounded-full bg-blue-300/15 blur-3xl" />
+      </div>
+
       <Navbar
         language={language}
         onLanguageChange={setLanguage}
@@ -73,7 +79,10 @@ export default function App() {
         <HeroOverview t={t} onSelectTab={setActiveTab} />
 
         {/* Module Navigation Tabs */}
-        <nav className="no-print flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+        <nav
+          aria-label="GovMate LK Modules"
+          className="no-print glass-panel no-scrollbar flex gap-2 overflow-x-auto rounded-2xl p-2 shadow-md shadow-slate-900/5"
+        >
           {navTabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -82,78 +91,109 @@ export default function App() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${
+                className={`group relative inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-300 sm:text-sm ${
                   active
-                    ? "bg-civic-navy text-white shadow-sm"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-gradient-to-r from-civic-navy via-slate-800 to-civic-teal text-white shadow-md shadow-civic-navy/20"
+                    : "text-slate-600 hover:bg-slate-100/90 hover:text-civic-navy"
                 }`}
               >
-                <Icon className="h-4 w-4" />
-                {tab.label}
+                <Icon
+                  className={`h-4 w-4 transition-transform duration-300 ${
+                    active ? "scale-110 text-teal-300" : "group-hover:scale-110 group-hover:text-civic-teal"
+                  }`}
+                />
+                <span>{tab.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Active Module */}
-        {activeTab === "assistant" && (
-          <AssistantChat
-            language={language}
-            t={t}
-            selectedServiceId={selectedServiceId}
-            documentContext={documentContext}
-            onOpenServiceGuide={handleOpenGuide}
-            onOpenChecklist={handleOpenChecklist}
-          />
-        )}
+        {/* Animated Active Module Container */}
+        <div key={activeTab} className="animate-fade-up">
+          {activeTab === "assistant" && (
+            <AssistantChat
+              language={language}
+              t={t}
+              selectedServiceId={selectedServiceId}
+              documentContext={documentContext}
+              onOpenServiceGuide={handleOpenGuide}
+              onOpenChecklist={handleOpenChecklist}
+            />
+          )}
 
-        {activeTab === "reader" && (
-          <SmartDocumentReader
-            language={language}
-            t={t}
-            onAnalysisReady={handleDocumentAnalysis}
-            onOpenGuide={handleOpenGuide}
-            onOpenChecklist={handleOpenChecklist}
-          />
-        )}
+          {activeTab === "reader" && (
+            <SmartDocumentReader
+              language={language}
+              t={t}
+              onAnalysisReady={handleDocumentAnalysis}
+              onOpenGuide={handleOpenGuide}
+              onOpenChecklist={handleOpenChecklist}
+            />
+          )}
 
-        {activeTab === "directory" && (
-          <ServiceDirectory
-            language={language}
-            t={t}
-            onOpenGuide={handleOpenGuide}
-            onOpenChecklist={handleOpenChecklist}
-          />
-        )}
+          {activeTab === "directory" && (
+            <ServiceDirectory
+              language={language}
+              t={t}
+              onOpenGuide={handleOpenGuide}
+              onOpenChecklist={handleOpenChecklist}
+            />
+          )}
 
-        {activeTab === "guide" && (
-          <ApplicationGuide
-            language={language}
-            t={t}
-            selectedServiceId={selectedServiceId}
-            onSelectService={setSelectedServiceId}
-            onOpenChecklist={handleOpenChecklist}
-          />
-        )}
+          {activeTab === "guide" && (
+            <ApplicationGuide
+              language={language}
+              t={t}
+              selectedServiceId={selectedServiceId}
+              onSelectService={setSelectedServiceId}
+              onOpenChecklist={handleOpenChecklist}
+            />
+          )}
 
-        {activeTab === "checklist" && (
-          <ChecklistGenerator
-            language={language}
-            t={t}
-            selectedServiceId={selectedServiceId}
-            extractedRequirements={extractedRequirements}
-            onSelectService={setSelectedServiceId}
-          />
-        )}
+          {activeTab === "checklist" && (
+            <ChecklistGenerator
+              language={language}
+              t={t}
+              selectedServiceId={selectedServiceId}
+              extractedRequirements={extractedRequirements}
+              onSelectService={setSelectedServiceId}
+            />
+          )}
+        </div>
       </main>
 
-      <footer className="no-print mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        <p>
-          <strong>{t.brand}</strong> — {t.subtitle}
-        </p>
-        <p className="mt-1">
-          Built with Google Gemini API, React, Tailwind CSS, Python FastAPI & Firebase-ready storage.
-        </p>
+      <footer className="no-print mt-14 border-t border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <div className="sri-lanka-stripe h-0.5 w-full opacity-70" />
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row sm:px-6 sm:text-left">
+          <div className="flex items-center gap-3">
+            <img
+              src="/govmate-icon.png"
+              alt="GovMate LK"
+              className="h-9 w-9 rounded-lg object-contain"
+            />
+            <div>
+              <p className="text-sm font-bold text-civic-navy">
+                {t.brand} — <span className="font-medium text-slate-600">{t.subtitle}</span>
+              </p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Built with Google Gemini API, React, Tailwind CSS, Python FastAPI & Firebase-ready storage.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-3 py-1 text-teal-800 ring-1 ring-teal-200/70">
+              <Sparkles className="h-3 w-3" />
+              Google Gemini
+            </span>
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700 ring-1 ring-slate-200/70">
+              EN • සිංහල • தமிழ்
+            </span>
+            <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-800 ring-1 ring-amber-200/70">
+              DevFest Sri Lanka
+            </span>
+          </div>
+        </div>
       </footer>
     </div>
   );
