@@ -24,9 +24,10 @@ Citizens often struggle to navigate Sri Lankan public services because procedure
 
 | Module | Functionality |
 | :--- | :--- |
-| **GovMate AI Assistant** | Multilingual RAG Q&A in English, Sinhala, and Tamil strictly grounded in curated official sources, with inline citations, uncertainty warnings, and Web Speech voice input/read-aloud support. |
+| **GovMate AI Assistant** | Multilingual RAG Q&A in English, Sinhala, and Tamil strictly grounded in curated official sources, with rich formatted guidance, inline citations, uncertainty warnings, and Web Speech voice input/read-aloud support. |
+| **Life Journeys & Fee Estimator** | Four multi-service Sri Lankan life-event roadmaps with deduplicated master checklists, plus an interactive LKR fee and processing-time estimator across all 10 curated services. |
 | **Smart Document Reader** | Upload a government PDF or image (or test with bundled sample Sri Lankan forms). Extracts purpose, sections, requirements, and fees, matches official sources, and immediately deletes temporary uploaded files. |
-| **Service Directory** | Search and filter curated Sri Lankan public services (DRP NIC, Immigration Passport, DMT Driving Licence + NTMI Medical, RGD Birth Certificate, DRC Company Registration, Police Clearance) with official `.gov.lk` links and verification dates. |
+| **Service Directory** | Search and filter 10 curated Sri Lankan public services (DRP NIC, Immigration Passport, DMT Driving Licence + NTMI Medical, RGD Birth Certificate, DRC Company Registration, Police Clearance, IRD TIN Registration, Vehicle Revenue Licence eRL 2.0, Grama Niladhari Certificate, and DoE G.C.E. O/L & A/L Certificates) with official `.gov.lk` links and verification dates. |
 | **Application Guide** | Interactive step-by-step citizen journey with office locations, eligibility, fees, and deadlines. |
 | **Document Checklist Generator** | Interactive required-vs-conditional checklist with per-item official citations, uncertainty warnings, print support, and Firebase/local progress persistence. |
 
@@ -46,7 +47,7 @@ flowchart LR
 
 - **Frontend:** React 18, Vite, Tailwind CSS, Lucide Icons
 - **Backend:** Python FastAPI, Pydantic, `pypdf`, ReportLab
-- **AI:** Google Gemini API (`google-genai`, default `gemini-3.5-flash`) for multilingual synthesis and multimodal PDF/image form understanding (with a strictly grounded retrieval fallback when `GEMINI_API_KEY` is unset)
+- **AI:** Google Gemini API (`google-genai`, primary `gemini-3.5-flash` with automatic `gemini-3.5-flash-lite` quota fallback) for multilingual synthesis and multimodal PDF/image form understanding (with a deterministic grounded retrieval fallback when `GEMINI_API_KEY` is unset)
 - **Data & Persistence:** Curated official `.gov.lk` service knowledge base + optional Firebase Firestore checklist persistence (graceful local JSON fallback when Firebase credentials are not provided)
 
 ---
