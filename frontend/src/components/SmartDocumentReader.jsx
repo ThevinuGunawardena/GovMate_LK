@@ -11,6 +11,14 @@ import {
 } from "lucide-react";
 import { api } from "../api/client";
 import { DOC_READER_VISUAL, SAMPLE_DOC_VISUALS } from "../utils/serviceVisuals";
+import { handleSpotlightLeave, handleSpotlightMove } from "../utils/visualEffects";
+
+const SCAN_STEPS = [
+  "1. Parsing PDF / Image...",
+  "2. Gemini Multimodal Reading...",
+  "3. Matching .gov.lk Catalog...",
+  "4. Auto-Deleting Temp File...",
+];
 
 export default function SmartDocumentReader({
   language,
@@ -25,6 +33,18 @@ export default function SmartDocumentReader({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
+  const [scanStepIdx, setScanStepIdx] = useState(0);
+
+  useEffect(() => {
+    if (!loading) {
+      setScanStepIdx(0);
+      return;
+    }
+    const id = setInterval(() => {
+      setScanStepIdx((prev) => (prev + 1) % SCAN_STEPS.length);
+    }, 1200);
+    return () => clearInterval(id);
+  }, [loading]);
 
   useEffect(() => {
     api.listSampleDocuments().then(setSamples).catch(() => setSamples([]));
@@ -94,13 +114,19 @@ export default function SmartDocumentReader({
                 className="h-40 w-full object-cover transition-transform duration-700 hover:scale-105"
               />
               {loading && (
-                <div className="pointer-events-none absolute inset-0 overflow-hidden bg-teal-950/30">
-                  <div className="animate-scan-line h-12 w-full bg-gradient-to-b from-transparent via-teal-300/60 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 overflow-hidden bg-teal-950/40 backdrop-blur-[1px]">
+                  <div className="animate-scan-line h-14 w-full bg-gradient-to-b from-transparent via-teal-300/75 to-transparent" />
+                  {/* Corner targeting brackets */}
+                  <span className="animate-pulse absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-teal-300" />
+                  <span className="animate-pulse absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-teal-300" />
+                  <span className="animate-pulse absolute bottom-10 left-3 h-4 w-4 border-b-2 border-l-2 border-teal-300" />
+                  <span className="animate-pulse absolute bottom-10 right-3 h-4 w-4 border-b-2 border-r-2 border-teal-300" />
                 </div>
               )}
               <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-semibold">
-                <span className="rounded-lg bg-slate-950/70 px-2.5 py-1 text-teal-200 backdrop-blur-md">
-                  {loading ? "Scanning with Gemini Multimodal..." : "PDF • PNG • JPG • WEBP"}
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950/75 px-2.5 py-1 text-teal-200 ring-1 ring-teal-400/30 backdrop-blur-md">
+                  {loading && <span className="h-2 w-2 animate-ping rounded-full bg-teal-300" />}
+                  {loading ? SCAN_STEPS[scanStepIdx] : "PDF • PNG • JPG • WEBP"}
                 </span>
               </div>
             </div>
@@ -119,7 +145,7 @@ export default function SmartDocumentReader({
               onDrop={handleDrop}
               className={`group flex flex-1 cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-dashed px-5 py-4 text-sm transition-all duration-300 ${
                 isDragging
-                  ? "scale-[1.01] border-civic-teal bg-teal-50/80 text-civic-navy shadow-md"
+                  ? "animate-glow-pulse scale-[1.01] border-civic-teal bg-teal-50/85 text-civic-navy shadow-md"
                   : selectedFile
                   ? "border-emerald-400 bg-emerald-50/40 text-civic-navy"
                   : "border-slate-300 bg-slate-50/80 text-slate-700 hover:border-civic-teal hover:bg-teal-50/30"
@@ -170,7 +196,9 @@ export default function SmartDocumentReader({
                       type="button"
                       disabled={loading}
                       onClick={() => handleAnalyzeSample(sample.id)}
-                      className={`animate-fade-up stagger-${idx + 1} card-lift group overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left disabled:opacity-50`}
+                      onMouseMove={handleSpotlightMove}
+                      onMouseLeave={handleSpotlightLeave}
+                      className={`animate-fade-up stagger-${idx + 1} spotlight-card card-lift group overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-left disabled:opacity-50`}
                     >
                       <div className="relative h-24 overflow-hidden bg-civic-navy">
                         <img

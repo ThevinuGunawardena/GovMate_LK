@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Banknote,
@@ -17,6 +17,12 @@ import {
 import { api } from "../api/client";
 import { FEE_ESTIMATOR_MODELS, LIFE_JOURNEYS } from "../data/citizenJourneys";
 import { getServiceVisual } from "../utils/serviceVisuals";
+import {
+  handleSpotlightLeave,
+  handleSpotlightMove,
+  triggerCelebrationBurst,
+  useCountUp,
+} from "../utils/visualEffects";
 
 function formatLkr(value) {
   if (!value || value === 0) return "Free (LKR 0)";
@@ -127,6 +133,16 @@ export default function LifeJourneysAndCalculator({
   const masterTotal = masterDocs.length;
   const masterDone = masterDocs.filter((d) => !!checkedMaster[d.key]).length;
   const masterPct = masterTotal ? Math.round((masterDone / masterTotal) * 100) : 0;
+  const masterAllReady = masterTotal > 0 && masterDone === masterTotal;
+  const prevMasterReadyRef = useRef(false);
+  const animatedTotalLkr = useCountUp(calcResult.totalLkr, 520);
+
+  useEffect(() => {
+    if (masterAllReady && !prevMasterReadyRef.current) {
+      triggerCelebrationBurst();
+    }
+    prevMasterReadyRef.current = masterAllReady;
+  }, [masterAllReady]);
 
   return (
     <div className="space-y-6">
@@ -187,7 +203,9 @@ export default function LifeJourneysAndCalculator({
                   key={journey.id}
                   type="button"
                   onClick={() => setSelectedJourneyId(journey.id)}
-                  className={`animate-fade-up stagger-${idx + 1} group relative overflow-hidden rounded-3xl border p-5 text-left transition-all duration-300 ${
+                  onMouseMove={handleSpotlightMove}
+                  onMouseLeave={handleSpotlightLeave}
+                  className={`animate-fade-up stagger-${idx + 1} spotlight-card group relative overflow-hidden rounded-3xl border p-5 text-left transition-all duration-300 active:scale-[0.98] ${
                     selected
                       ? "border-civic-teal bg-gradient-to-br from-civic-navy via-[#12335A] to-teal-900 text-white shadow-xl shadow-civic-navy/20 ring-2 ring-teal-400/50 -translate-y-1"
                       : "border-slate-200/90 bg-white text-slate-800 shadow-sm hover:-translate-y-1 hover:border-civic-teal/50 hover:shadow-lg"
@@ -395,9 +413,13 @@ export default function LifeJourneysAndCalculator({
                   </div>
                 </div>
 
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-civic-navy via-civic-teal to-emerald-400 transition-all duration-500"
+                    className={`progress-shimmer h-full rounded-full transition-all duration-500 ${
+                      masterAllReady
+                        ? "bg-gradient-to-r from-emerald-500 to-teal-400"
+                        : "bg-gradient-to-r from-civic-navy via-civic-teal to-emerald-400"
+                    }`}
                     style={{ width: `${masterPct}%` }}
                   />
                 </div>
@@ -570,11 +592,8 @@ export default function LifeJourneysAndCalculator({
                   <p className="mt-3 text-xs font-medium text-slate-200">
                     {calcService?.title?.[language] || calcService?.title?.en || calcServiceId}
                   </p>
-                  <div
-                    key={`${calcServiceId}-${calcResult.totalLkr}`}
-                    className="animate-scale-in mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
-                  >
-                    {formatLkr(calcResult.totalLkr)}
+                  <div className="mt-1 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+                    {formatLkr(animatedTotalLkr)}
                   </div>
                   <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-teal-200">
                     <Clock className="h-3.5 w-3.5 shrink-0" />

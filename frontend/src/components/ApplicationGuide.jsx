@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { api } from "../api/client";
 import { getServiceVisual } from "../utils/serviceVisuals";
+import { triggerCelebrationBurst } from "../utils/visualEffects";
 
 export default function ApplicationGuide({
   language,
@@ -49,6 +50,15 @@ export default function ApplicationGuide({
     ? detail.steps.filter((s) => !!completedSteps[`${detail.id}:${s.step_number}`]).length
     : 0;
   const progressPct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+  const allStepsDone = totalSteps > 0 && doneSteps === totalSteps;
+  const prevAllDoneRef = useRef(false);
+
+  useEffect(() => {
+    if (allStepsDone && !prevAllDoneRef.current) {
+      triggerCelebrationBurst();
+    }
+    prevAllDoneRef.current = allStepsDone;
+  }, [allStepsDone]);
 
   return (
     <div className="space-y-5">
@@ -145,7 +155,11 @@ export default function ApplicationGuide({
               </div>
               <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-civic-teal to-emerald-400 transition-all duration-500 ease-out"
+                  className={`progress-shimmer h-full rounded-full transition-all duration-500 ease-out ${
+                    allStepsDone
+                      ? "bg-gradient-to-r from-emerald-500 to-teal-400"
+                      : "bg-gradient-to-r from-civic-teal to-emerald-400"
+                  }`}
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -157,7 +171,13 @@ export default function ApplicationGuide({
                 Guided Citizen Steps (Click any step to mark completed)
               </h4>
 
-              <div className="relative space-y-3 before:absolute before:bottom-6 before:left-[29px] before:top-6 before:w-0.5 before:bg-slate-200">
+              <div className="relative space-y-3">
+                <div className="pointer-events-none absolute bottom-6 left-[29px] top-6 w-0.5 bg-slate-200">
+                  <div
+                    className="w-full rounded-full bg-gradient-to-b from-emerald-500 to-teal-400 transition-all duration-500 ease-out"
+                    style={{ height: `${progressPct}%` }}
+                  />
+                </div>
                 {detail.steps.map((step, idx) => {
                   const done = !!completedSteps[`${detail.id}:${step.step_number}`];
                   return (
