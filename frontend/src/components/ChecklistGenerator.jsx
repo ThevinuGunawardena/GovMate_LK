@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Check, CheckCircle2, ExternalLink, Printer, Save } from "lucide-react";
 import { api } from "../api/client";
 import { getServiceVisual } from "../utils/serviceVisuals";
+import { triggerCelebrationBurst } from "../utils/visualEffects";
 
 export default function ChecklistGenerator({
   language,
@@ -69,6 +70,14 @@ export default function ChecklistGenerator({
   const doneCount = checklist?.items?.filter((i) => checkedIds[i.id]).length || 0;
   const progressPct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
   const allReady = totalCount > 0 && doneCount === totalCount;
+  const prevAllReadyRef = useRef(false);
+
+  useEffect(() => {
+    if (allReady && !prevAllReadyRef.current) {
+      triggerCelebrationBurst();
+    }
+    prevAllReadyRef.current = allReady;
+  }, [allReady]);
 
   return (
     <div className="space-y-5">
@@ -182,7 +191,7 @@ export default function ChecklistGenerator({
           {/* Animated Progress bar */}
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80">
             <div
-              className={`h-full rounded-full transition-all duration-500 ease-out ${
+              className={`progress-shimmer h-full rounded-full transition-all duration-500 ease-out ${
                 allReady
                   ? "bg-gradient-to-r from-emerald-500 to-teal-400"
                   : "bg-gradient-to-r from-civic-navy via-civic-teal to-emerald-400"

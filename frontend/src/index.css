@@ -55,6 +55,59 @@
   .shimmer-btn:hover::after {
     transform: translateX(280%);
   }
+
+  .civic-dot-grid {
+    background-image: radial-gradient(rgba(15, 42, 74, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 45%, transparent 100%);
+  }
+
+  .spotlight-card {
+    position: relative;
+  }
+
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(20, 184, 166, 0.14),
+      rgba(217, 119, 6, 0.05) 45%,
+      transparent 72%
+    );
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .progress-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 100%
+    );
+    animation: progressSheen 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .tab-active-glow {
+    box-shadow:
+      0 8px 20px -4px rgba(15, 42, 74, 0.35),
+      0 0 0 1px rgba(45, 212, 191, 0.35);
+  }
 }
 
 /* Staggered reveal helpers */
@@ -64,6 +117,32 @@
 .stagger-4 { animation-delay: 230ms; }
 .stagger-5 { animation-delay: 290ms; }
 .stagger-6 { animation-delay: 350ms; }
+.stagger-7 { animation-delay: 410ms; }
+.stagger-8 { animation-delay: 470ms; }
+.stagger-9 { animation-delay: 530ms; }
+.stagger-10 { animation-delay: 590ms; }
+
+/* GPU-accelerated celebration burst particles */
+@keyframes confettiFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0px, 0px) rotate(0deg) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--tx, 40px), var(--ty, -40px)) rotate(var(--rot, 180deg)) scale(0.45);
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  animation: confettiFly 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 
 /* Subtle animated typing dots */
 @keyframes typingDot {

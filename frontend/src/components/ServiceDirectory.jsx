@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowRight, Banknote, Clock, ExternalLink, Search, ShieldCheck } from "lucide-react";
 import { api } from "../api/client";
 import { getServiceVisual } from "../utils/serviceVisuals";
+import { handleSpotlightLeave, handleSpotlightMove } from "../utils/visualEffects";
 
 const CATEGORIES = [
   "All",
@@ -92,10 +93,10 @@ export default function ServiceDirectory({ language, t, onOpenGuide, onOpenCheck
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-95 ${
                   active
                     ? "bg-civic-navy text-white shadow-sm"
-                    : "border border-slate-200 bg-white/80 text-slate-600 hover:border-civic-teal/50 hover:bg-teal-50/50 hover:text-civic-navy"
+                    : "border border-slate-200 bg-white/80 text-slate-600 hover:-translate-y-0.5 hover:border-civic-teal/50 hover:bg-teal-50/50 hover:text-civic-navy"
                 }`}
               >
                 {cat === "All" ? t.allCategories : cat}
@@ -138,7 +139,9 @@ export default function ServiceDirectory({ language, t, onOpenGuide, onOpenCheck
             return (
               <article
                 key={svc.id}
-                className={`animate-fade-up stagger-${Math.min(idx + 1, 6)} card-lift group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm ${visual.accentBorder}`}
+                onMouseMove={handleSpotlightMove}
+                onMouseLeave={handleSpotlightLeave}
+                className={`animate-fade-up stagger-${Math.min(idx + 1, 10)} spotlight-card card-lift group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm ${visual.accentBorder}`}
               >
                 <div>
                   {/* Service Visual Banner */}
