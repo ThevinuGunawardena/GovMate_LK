@@ -72,3 +72,24 @@ def test_checklist_generate_and_save():
     )
     assert save.status_code == 200
     assert save.json()["storage_backend"] in ("firestore", "local_fallback")
+
+
+def test_expanded_sri_lankan_services_catalog():
+    res = client.get("/api/services")
+    assert res.status_code == 200
+    ids = {svc["id"] for svc in res.json()}
+    for expected in (
+        "tin-registration",
+        "vehicle-revenue-licence",
+        "grama-niladhari-certificate",
+        "exam-certificate-verification",
+    ):
+        assert expected in ids
+
+    tin_detail = client.get("/api/services/tin-registration")
+    assert tin_detail.status_code == 200
+    assert "Inland Revenue Department" in tin_detail.json()["authority"]
+
+    erl_search = client.get("/api/services?q=eRL")
+    assert erl_search.status_code == 200
+    assert any(s["id"] == "vehicle-revenue-licence" for s in erl_search.json())
