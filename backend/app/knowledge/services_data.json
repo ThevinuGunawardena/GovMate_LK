@@ -655,5 +655,444 @@
     "source_links": [
       {"label": "Sri Lanka Police e-Services Clearance Portal", "url": "https://eservices.police.lk/ClearanceCertificate/home.action"}
     ]
+  },
+  {
+    "id": "tin-registration",
+    "category": "Tax & Finance",
+    "title": {
+      "en": "Taxpayer Identification Number (TIN) Registration – IRD",
+      "si": "බදු ගෙවන්නාගේ හඳුනාගැනීමේ අංකය (TIN) ලියාපදිංචිය – දේශීය ආදායම් දෙපාර්තමේන්තුව",
+      "ta": "வரி செலுத்துவோர் அடையாள எண் (TIN) பதிவு – உள்நாட்டு இறைவரித் திணைக்களம்"
+    },
+    "summary": {
+      "en": "Register online for a free Sri Lankan Taxpayer Identification Number (TIN) through the Inland Revenue Department e-Services portal—mandatory for citizens aged 18+ and for key banking, vehicle, and property transactions.",
+      "si": "වයස අවුරුදු 18 සම්පූර්ණ වූ පුරවැසියන් සඳහා දේශීය ආදායම් දෙපාර්තමේන්තුවේ e-Services වෙබ් අඩවිය හරහා නොමිලේ TIN අංකයක් මාර්ගගතව ලබා ගැනීම.",
+      "ta": "18 வயதுக்கு மேற்பட்ட குடிமக்கள் உள்நாட்டு இறைவரித் திணைக்களத்தின் e-Services இணையதளம் மூலம் இலவசமாக TIN எண் பெறுவதற்கான வழிகாட்டி."
+    },
+    "authority": "Inland Revenue Department (IRD)",
+    "official_url": "https://eservices.ird.gov.lk",
+    "last_verified": "2026-12-09",
+    "estimated_timeline": "Online registration: Instant acknowledgment; TIN Certificate PDF issued via email/portal typically within 1–5 working days",
+    "fee_summary": "Free of charge (LKR 0.00)",
+    "keywords": ["tin", "taxpayer", "tax", "ird", "inland revenue", "ramis", "income tax", "18+", "බදු", "வரி"],
+    "eligibility": [
+      "All Sri Lankan residents who have reached 18 years of age (or older) are required to obtain a TIN under Inland Revenue regulations.",
+      "Individuals opening bank current accounts, registering vehicles, transferring land/property, or obtaining business registrations must hold a TIN.",
+      "Companies, partnerships, and sole proprietors also require a TIN via the IRD portal."
+    ],
+    "fees": [
+      {"item": "Individual TIN Registration (Online via e-Services or Regional Office)", "amount": "Free (LKR 0.00)"},
+      {"item": "TIN Certificate PDF Download / Email Copy", "amount": "Free (LKR 0.00)"}
+    ],
+    "deadlines_and_validity": [
+      "Mandatory for citizens attaining age 18; obtaining a TIN does NOT automatically mean you must pay income tax unless your income exceeds the statutory tax-free threshold.",
+      "Your 9-digit TIN remains valid for life once issued."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Visit IRD e-Services Portal",
+        "description": "Go to eservices.ird.gov.lk and select 'Taxpayer Registration' -> 'e-Services Registration / Individual TIN Registration'.",
+        "where": "eservices.ird.gov.lk"
+      },
+      {
+        "step_number": 2,
+        "title": "Enter Personal & Residential Details",
+        "description": "Select 'Individual Local', enter your NIC number, full name (matching NIC), date of birth, mobile number, valid email address, and residential address/Divisional Secretariat.",
+        "where": "Online Portal"
+      },
+      {
+        "step_number": 3,
+        "title": "Upload Supporting Document Scans",
+        "description": "Upload a clear front-and-back scan of your NIC and proof of residential address (utility bill, bank statement, or Grama Niladhari certificate if address differs from NIC).",
+        "where": "Online Portal"
+      },
+      {
+        "step_number": 4,
+        "title": "Submit & Verify Reference Number",
+        "description": "Submit the application and save your acknowledgement reference number. You will receive an SMS/email confirmation once approved.",
+        "where": "Email / SMS Notification"
+      },
+      {
+        "step_number": 5,
+        "title": "Download Your TIN Certificate",
+        "description": "Download and save the official PDF TIN Certificate emailed to you (or retrieve it via the IRD e-Services portal or hotline 1944).",
+        "where": "Email / IRD Head Office or Regional Office"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "tin-nic",
+        "item": "Clear scan/photo of National Identity Card (NIC) – both front and back",
+        "required": true,
+        "condition": "Mandatory for Sri Lankan citizens",
+        "source_title": "Inland Revenue Department – Individual TIN Registration Guide",
+        "source_url": "https://eservices.ird.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "tin-address-proof",
+        "item": "Proof of current residential address (Utility bill, Bank statement, or Grama Niladhari certificate)",
+        "required": false,
+        "condition": "Required if your current residential address differs from the address on your NIC",
+        "source_title": "Inland Revenue Department – Supporting Documents",
+        "source_url": "https://eservices.ird.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "tin-contact",
+        "item": "Active personal email address and Sri Lankan mobile number",
+        "required": true,
+        "condition": "Used to deliver your OTP and official TIN certificate PDF",
+        "source_title": "Inland Revenue Department – e-Services Portal",
+        "source_url": "https://eservices.ird.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "tin-business-reg",
+        "item": "Business Registration Certificate (if registering as a sole proprietor or business)",
+        "required": false,
+        "condition": "Required only if declaring business/self-employment income",
+        "source_title": "Inland Revenue Department – Business Taxpayer Guidelines",
+        "source_url": "https://www.ird.gov.lk",
+        "last_verified": "2026-12-09"
+      }
+    ],
+    "uncertainty_notes": [
+      "Holding a TIN does not automatically create an income tax liability; verify current annual tax-free thresholds on ird.gov.lk or call the IRD hotline 1944.",
+      "If your TIN application shows 'Already Registered', contact IRD hotline 1944 or visit an IRD Regional Office to retrieve your existing TIN and PIN."
+    ],
+    "source_links": [
+      {"label": "IRD e-Services TIN Portal", "url": "https://eservices.ird.gov.lk"},
+      {"label": "Inland Revenue Department Main Website", "url": "https://www.ird.gov.lk"}
+    ]
+  },
+  {
+    "id": "vehicle-revenue-licence",
+    "category": "Transport & Licensing",
+    "title": {
+      "en": "Vehicle Revenue Licence Renewal (eRL 2.0)",
+      "si": "වාහන ආදායම් බලපත්‍ර අලුත් කිරීම (eRL 2.0)",
+      "ta": "வாகன வருமான உரிமம் புதுப்பித்தல் (eRL 2.0)"
+    },
+    "summary": {
+      "en": "Renew your annual Sri Lankan Vehicle Revenue Licence online via eRL 2.0 or at your Divisional Secretariat after completing your Vehicle Emission Test (VET) and valid insurance.",
+      "si": "වාහන දුම් පරීක්ෂණ සහතිකය සහ වලංගු රක්ෂණය සම්පූර්ණ කිරීමෙන් පසු eRL 2.0 මාර්ගගත පද්ධතියෙන් හෝ ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් වාර්ෂික ආදායම් බලපත්‍රය අලුත් කිරීම.",
+      "ta": "புகைப் பரிசோதனைச் சான்றிதழ் மற்றும் செல்லுபடியாகும் காப்புறுதிக்குப் பின்னர் eRL 2.0 இணையதளம் அல்லது பிரதேச செயலகம் மூலம் வருடாந்த வாகன வருமான உரிமத்தைப் புதுப்பித்தல்."
+    },
+    "authority": "Provincial Department of Motor Traffic / ICTA (eRL 2.0)",
+    "official_url": "https://eservices.motortraffic.wp.gov.lk",
+    "last_verified": "2026-12-09",
+    "estimated_timeline": "Online (eRL 2.0): Instant printable temporary licence; original printed disc mailed within ~5–10 working days; DS Office counter: Same day",
+    "fee_summary": "Varies by vehicle class & province (e.g., Motorcycles ~LKR 500–1,000; Motor Cars ~LKR 3,000–6,000+ + online convenience/postal fee)",
+    "keywords": ["revenue licence", "vehicle licence", "erl", "emission test", "vet", "dmt", "car", "bike", "motorcycle", "ආදායම් බලපත්‍රය", "වාහන", "வருமான உரிமம்", "வாகன"],
+    "eligibility": [
+      "Registered owners (or authorized representatives) of motor vehicles registered in Sri Lanka whose annual revenue licence is due for renewal.",
+      "Online renewal via eRL 2.0 requires an active, digitally linked Vehicle Emission Test (VET) certificate (unless exempt, e.g., electric vehicles) and active vehicle insurance."
+    ],
+    "fees": [
+      {"item": "Motorcycle Annual Revenue Licence (indicative provincial tariff)", "amount": "~LKR 500 – LKR 1,000 / year"},
+      {"item": "Motor Car / Private Dual-Purpose Annual Licence (varies by weight/province)", "amount": "~LKR 3,000 – LKR 6,500+ / year"},
+      {"item": "Online Payment Gateway & Registered Post Delivery (eRL 2.0)", "amount": "Small convenience + postal charge shown at checkout"},
+      {"item": "Late Renewal Fine", "amount": "Provincial surcharge applied after expiry grace period"}
+    ],
+    "deadlines_and_validity": [
+      "Valid for 12 months from the date of renewal/expiry cycle.",
+      "Renew before the expiry date printed on your current windshield revenue licence disc to avoid late fines.",
+      "Online temporary e-Revenue Licence PDF is valid while awaiting the mailed original disc."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Obtain Vehicle Emission Test (VET) Certificate",
+        "description": "Visit an accredited emission testing center (e.g., Drivegreen / Laughs Eco Sri) to pass your emission test. Results sync digitally to eRL 2.0 (electric vehicles are exempt).",
+        "where": "Accredited VET Testing Center"
+      },
+      {
+        "step_number": 2,
+        "title": "Ensure Vehicle Insurance is Active",
+        "description": "Confirm you hold a valid Sri Lankan third-party or comprehensive motor insurance policy covering the renewal period.",
+        "where": "Your Insurance Provider"
+      },
+      {
+        "step_number": 3,
+        "title": "Enter Vehicle Details on eRL 2.0 (or Visit DS Office)",
+        "description": "Go to the Provincial eRL 2.0 portal, enter your vehicle registration number and chassis digits (or owner NIC), and verify your synced VET & insurance status.",
+        "where": "eRL 2.0 Online Portal / Divisional Secretariat"
+      },
+      {
+        "step_number": 4,
+        "title": "Pay Licence Fee Online or at Shroff Counter",
+        "description": "Complete card payment online (Visa/Mastercard/LankaQR) or pay cash at your Divisional Secretariat revenue licence counter.",
+        "where": "Online Gateway / Divisional Secretariat"
+      },
+      {
+        "step_number": 5,
+        "title": "Display Temporary Copy & Stick Original Disc",
+        "description": "Print/save the instant temporary e-licence immediately and affix the official printed revenue licence on your windshield once received by post or over the counter.",
+        "where": "Vehicle Windshield"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "erl-vet",
+        "item": "Valid Vehicle Emission Test (VET) Certificate (digital sync for online / original for counter)",
+        "required": true,
+        "condition": "Exempt for fully electric vehicles and first-year brand-new vehicles as per regulations",
+        "source_title": "Provincial DMT – eRL 2.0 Renewal Guidelines",
+        "source_url": "https://eservices.motortraffic.wp.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "erl-insurance",
+        "item": "Valid Motor Insurance Certificate / Cover Note",
+        "required": true,
+        "condition": "Must cover the renewal start date",
+        "source_title": "Provincial DMT – eRL 2.0 Renewal Guidelines",
+        "source_url": "https://eservices.motortraffic.wp.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "erl-prev-licence",
+        "item": "Previous Year's Revenue Licence & Vehicle Registration Certificate (CR / Book) copy",
+        "required": true,
+        "condition": "Required at Divisional Secretariat counter; registration number needed online",
+        "source_title": "Provincial DMT – Counter Renewal Checklist",
+        "source_url": "https://eservices.motortraffic.wp.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "erl-fitness",
+        "item": "Vehicle Fitness Certificate (for commercial / heavy / passenger transport vehicles)",
+        "required": false,
+        "condition": "Required only for commercial, heavy, or hiring vehicles—not standard private cars or motorcycles",
+        "source_title": "Department of Motor Traffic – Commercial Vehicle Licensing",
+        "source_url": "https://dmt.gov.lk",
+        "last_verified": "2026-12-09"
+      }
+    ],
+    "uncertainty_notes": [
+      "Exact annual licence tariffs vary by Provincial Council, vehicle tare weight, fuel type (petrol/diesel/hybrid/EV), and late-renewal duration; confirm the exact payable figure on the official eRL 2.0 portal.",
+      "Commercial vehicles requiring a Fitness Certificate or vehicles with pending provincial transfers may need an in-person Divisional Secretariat visit."
+    ],
+    "source_links": [
+      {"label": "Western Province eRL 2.0 Portal", "url": "https://eservices.motortraffic.wp.gov.lk"},
+      {"label": "Department of Motor Traffic (DMT)", "url": "https://dmt.gov.lk"}
+    ]
+  },
+  {
+    "id": "grama-niladhari-certificate",
+    "category": "Identity & Civil Status",
+    "title": {
+      "en": "Grama Niladhari Residence & Character Certificate",
+      "si": "ග්‍රාම නිලධාරී පදිංචි සහ චරිත සහතිකය",
+      "ta": "கிராம அலுவலர் வதிவிட மற்றும் நன்னடத்தைச் சான்றிதழ்"
+    },
+    "summary": {
+      "en": "Obtain an official Grama Niladhari (GN) Certificate confirming your residence, electoral registration, and character—required for NIC applications, bank accounts, school admissions, employment, and Divisional Secretariat services.",
+      "si": "NIC අයදුම්පත්, බැංකු ගිණුම්, පාසල් ඇතුළත් කිරීම්, රැකියා සහ ප්‍රාදේශීය ලේකම් කාර්යාල සේවා සඳහා අවශ්‍ය ග්‍රාම නිලධාරී පදිංචි හා චරිත සහතිකය ලබා ගැනීම.",
+      "ta": "NIC விண்ணப்பம், வங்கிக் கணக்கு, பாடசாலை அனுமதி, வேலைவாய்ப்பு மற்றும் பிரதேச செயலக சேவைகளுக்குத் தேவையான கிராம அலுவலர் வதிவிட/நன்னடத்தைச் சான்றிதழ் பெறுதல்."
+    },
+    "authority": "Ministry of Home Affairs & Divisional Secretariats",
+    "official_url": "https://www.moha.gov.lk",
+    "last_verified": "2026-12-09",
+    "estimated_timeline": "GN Office issuance: Same day (during GN public office days); DS counter-signature (if needed): Same day to 1–2 working days",
+    "fee_summary": "Free of charge (LKR 0.00)",
+    "keywords": ["grama niladhari", "gn certificate", "residence certificate", "character certificate", "divisional secretariat", "ds office", "electoral register", "ග්‍රාම නිලධාරී", "පදිංචි", "கிராம அலுவலர்", "வதிவிட"],
+    "eligibility": [
+      "Any Sri Lankan citizen residing within the relevant Grama Niladhari (GN) division.",
+      "Applicants should ideally be registered in the annual Electoral Register of the division (or provide lease/utility/landlord confirmation if recently moved)."
+    ],
+    "fees": [
+      {"item": "Grama Niladhari Residence / Character Certificate (Form DS-04)", "amount": "Free (LKR 0.00)"},
+      {"item": "Divisional Secretary Counter-Signature (when required by requesting institution)", "amount": "Free (LKR 0.00)"}
+    ],
+    "deadlines_and_validity": [
+      "Typically accepted as valid for 3 to 6 months from the date of issue (depending on the requesting bank, school, or government department).",
+      "Grama Niladhari offices generally hold public office days on Tuesdays, Thursdays, and Saturdays (verify local GN office hours)."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Confirm Your Grama Niladhari Division & Office Hours",
+        "description": "Identify your local GN Division number and public office days (commonly Tuesday, Thursday, and Saturday mornings) via your Divisional Secretariat or moha.gov.lk.",
+        "where": "Local GN Division / Divisional Secretariat"
+      },
+      {
+        "step_number": 2,
+        "title": "Gather Proof of Identity & Residence",
+        "description": "Bring your original NIC, Birth Certificate (if needed), recent utility bill (electricity/water), and Electoral Register household reference (if available).",
+        "where": "Prepare at Home"
+      },
+      {
+        "step_number": 3,
+        "title": "Visit the Grama Niladhari & State the Purpose",
+        "description": "Inform the Grama Niladhari of the exact institution requiring the certificate (e.g., Bank, School Admission, NIC, Employment) so Form DS-04 is accurately filled and stamped.",
+        "where": "Grama Niladhari Office"
+      },
+      {
+        "step_number": 4,
+        "title": "Obtain Divisional Secretary Counter-Signature (If Required)",
+        "description": "If the requesting organization requires Divisional Secretary authentication (such as government applications or foreign documentation), present the stamped GN certificate at your Divisional Secretariat.",
+        "where": "Divisional Secretariat Office"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "gn-nic",
+        "item": "Original National Identity Card (NIC) (or Birth Certificate for minors under 16)",
+        "required": true,
+        "condition": "Mandatory for identity verification",
+        "source_title": "Ministry of Home Affairs – Grama Niladhari Certificate Guide",
+        "source_url": "https://www.moha.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "gn-utility-bill",
+        "item": "Recent Utility Bill (Electricity/Water) or Assessment Tax Notice showing residential address",
+        "required": true,
+        "condition": "Helps verify current residence in the GN division",
+        "source_title": "Ministry of Home Affairs – Residence Verification",
+        "source_url": "https://www.moha.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "gn-electoral-proof",
+        "item": "Electoral Register Extract / Household Registration details (or Rent/Lease Agreement + Landlord letter if renting)",
+        "required": false,
+        "condition": "Required if your name is not yet listed in the GN division's current electoral register",
+        "source_title": "Divisional Secretariat – Residency Rules",
+        "source_url": "https://www.moha.gov.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "gn-request-letter",
+        "item": "Official Request Letter / Application Form from the requesting institution (if applicable)",
+        "required": false,
+        "condition": "Needed when an employer, bank, or government office provides a specific form to certify",
+        "source_title": "Ministry of Home Affairs – Certification Procedure",
+        "source_url": "https://www.moha.gov.lk",
+        "last_verified": "2026-12-09"
+      }
+    ],
+    "uncertainty_notes": [
+      "Grama Niladhari public office hours vary slightly by district; call the Government Information Center (1919) or your Divisional Secretariat to confirm local visiting hours.",
+      "For newly relocated tenants, a formal lease agreement and homeowner consent letter may be requested before issuing a residence certificate."
+    ],
+    "source_links": [
+      {"label": "Ministry of Home Affairs (MoHA)", "url": "https://www.moha.gov.lk"},
+      {"label": "Sri Lanka Government Information Center (1919)", "url": "https://www.gic.gov.lk"}
+    ]
+  },
+  {
+    "id": "exam-certificate-verification",
+    "category": "Education & Examinations",
+    "title": {
+      "en": "G.C.E. O/L & A/L Certificate Online Copy & Verification",
+      "si": "අ.පො.ස. (සා.පෙළ / උ.පෙළ) විභාග සහතික පත්‍ර මාර්ගගතව ලබා ගැනීම",
+      "ta": "க.பொ.த. (சா/த & உ/த) பரீட்சைச் சான்றிதழ் இணையவழிப் பிரதி மற்றும் சரிபார்ப்பு"
+    },
+    "summary": {
+      "en": "Apply online through the Department of Examinations (doenets.lk) for official G.C.E. O/L, A/L, or Grade 5 Scholarship result certificates for local employment, university admission, or overseas verification.",
+      "si": "රැකියා, විශ්වවිද්‍යාල ඇතුළත් කිරීම් හෝ විදේශීය සත්‍යාපනය සඳහා විභාග දෙපාර්තමේන්තුවේ (doenets.lk) වෙබ් අඩවිය හරහා O/L සහ A/L නිල සහතික පත්‍ර මාර්ගගතව ලබා ගැනීම.",
+      "ta": "உள்நாட்டு வேலைவாய்ப்பு, பல்கலைக்கழக அனுமதி அல்லது வெளிநாட்டுச் சரிபார்ப்புக்காக பரீட்சைத் திணைக்களம் (doenets.lk) மூலம் O/L மற்றும் A/L அதிகாரப்பூர்வ சான்றிதழ்களைப் பெறுதல்."
+    },
+    "authority": "Department of Examinations, Sri Lanka",
+    "official_url": "https://certificate.doenets.lk",
+    "last_verified": "2026-12-09",
+    "estimated_timeline": "Online e-Certificate / Local Normal Copy: ~3–7 working days; One-Day Service at Battaramulla Pelawatta office: Same day",
+    "fee_summary": "Local copy: ~LKR 500–1,000; Overseas/Foreign verification or One-Day expedited service carries higher official fees",
+    "keywords": ["ol", "al", "gce", "exam", "certificate", "doenets", "examinations", "results", "student", "university", "විභාග", "සහතික", "பரீட்சை", "சான்றிதழ்"],
+    "eligibility": [
+      "Candidates who sat for Sri Lankan national examinations (G.C.E. O/L, G.C.E. A/L, GIT, or other Department of Examinations tests) from 2001 onward can apply directly online.",
+      "Pre-2001 examination candidates can also apply through the online portal or Battaramulla office with verified index number/year details."
+    ],
+    "fees": [
+      {"item": "Local Official Result Certificate (Normal Postal / Online Request)", "amount": "~LKR 500 – LKR 1,000 (verify exact schedule at checkout)"},
+      {"item": "One-Day Expedited Certificate Service (Pelawatta Head Office)", "amount": "Higher expedited tariff shown on certificate.doenets.lk"},
+      {"item": "Foreign / Embassy / Overseas Verification Copy (MFA-ready)", "amount": "Higher verification tariff + optional courier/postal fee"}
+    ],
+    "deadlines_and_validity": [
+      "Official Department of Examinations certificates do not expire.",
+      "For overseas university or employment use, certificates may also require attestation by the Ministry of Foreign Affairs Consular Division after issuance."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Visit the Official Examinations Certificate Portal",
+        "description": "Go to certificate.doenets.lk and choose whether you need a Local Certificate, Foreign Verification Certificate, or One-Day Service.",
+        "where": "certificate.doenets.lk"
+      },
+      {
+        "step_number": 2,
+        "title": "Select Examination Year & Enter Index Number",
+        "description": "Select the examination (G.C.E. O/L or A/L), enter the exam year, your index number, and your NIC number to verify your record.",
+        "where": "Online Portal"
+      },
+      {
+        "step_number": 3,
+        "title": "Choose Delivery Method & Verify Name Spelling",
+        "description": "Confirm your name spelling matches your NIC/Birth Certificate, and select Speed Post delivery, One-Day pickup at Pelawatta (Battaramulla), or direct overseas embassy/institution dispatch.",
+        "where": "Online Portal"
+      },
+      {
+        "step_number": 4,
+        "title": "Pay Official Fee Online",
+        "description": "Complete payment using a credit/debit card or designated bank payment channel and download your payment confirmation receipt.",
+        "where": "Online Payment Gateway"
+      },
+      {
+        "step_number": 5,
+        "title": "Receive Certificate & (If Overseas) Attest at MFA",
+        "description": "Track your application online using your reference number. If submitting abroad, authenticate the issued certificate via the Ministry of Foreign Affairs e-DAS/Consular service.",
+        "where": "Speed Post / Dept. of Examinations (Pelawatta) / MFA"
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "exam-index",
+        "item": "Examination Year and Index Number (for each G.C.E. O/L or A/L sitting requested)",
+        "required": true,
+        "condition": "Mandatory to locate your official examination record",
+        "source_title": "Department of Examinations – Online Certificate Application",
+        "source_url": "https://certificate.doenets.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "exam-nic",
+        "item": "National Identity Card (NIC) details / clear copy",
+        "required": true,
+        "condition": "Required to verify candidate identity and collect One-Day certificates",
+        "source_title": "Department of Examinations – Candidate Identity Verification",
+        "source_url": "https://certificate.doenets.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "exam-birth-cert",
+        "item": "Birth Certificate copy (if correcting name discrepancies or pre-2001 records)",
+        "required": false,
+        "condition": "Required only if your name on the exam record differs from your NIC/Birth Certificate",
+        "source_title": "Department of Examinations – Name Verification Policy",
+        "source_url": "https://www.doenets.lk",
+        "last_verified": "2026-12-09"
+      },
+      {
+        "id": "exam-overseas-address",
+        "item": "Recipient foreign university / institution address or embassy details (if requesting Foreign Verification)",
+        "required": false,
+        "condition": "Required only for overseas verification requests",
+        "source_title": "Department of Examinations – Foreign Verification Service",
+        "source_url": "https://certificate.doenets.lk",
+        "last_verified": "2026-12-09"
+      }
+    ],
+    "uncertainty_notes": [
+      "Exact certificate fees and Speed Post charges are displayed dynamically on certificate.doenets.lk before checkout—verify current tariffs there or call the Examinations hotline 1911.",
+      "Pre-2001 examination records may take extra verification days compared to digitized post-2001 results."
+    ],
+    "source_links": [
+      {"label": "Department of Examinations Online Certificate Portal", "url": "https://certificate.doenets.lk"},
+      {"label": "Department of Examinations Main Website", "url": "https://www.doenets.lk"}
+    ]
   }
 ]
