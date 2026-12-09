@@ -95,7 +95,7 @@ def retrieve_relevant_chunks(
                 if term in chunk.title.lower():
                     score += 0.65 * idf
 
-        if service_id and chunk.service_id == service_id:
+        if service_id and chunk.service_id == service_id and score > 0:
             score += 2.5
 
         if score > 0:
@@ -104,7 +104,7 @@ def retrieve_relevant_chunks(
     scored.sort(key=lambda item: item[1], reverse=True)
     top = scored[:top_k]
 
-    if not top or (top[0][1] < min_score and not service_id):
+    if not top or top[0][1] < min_score:
         return RetrievalResult(chunks=[], best_service_id=None, insufficient_evidence=True)
 
     best_sid = top[0][0].service_id
