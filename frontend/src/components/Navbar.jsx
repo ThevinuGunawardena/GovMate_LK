@@ -1,5 +1,5 @@
 import React from "react";
-import { Globe, Landmark, Sparkles } from "lucide-react";
+import { Globe, Sparkles } from "lucide-react";
 import { LANGUAGES } from "../i18n/translations";
 
 export default function Navbar({ language, onLanguageChange, health, t }) {
@@ -7,9 +7,11 @@ export default function Navbar({ language, onLanguageChange, health, t }) {
     <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-civic-navy text-white shadow-sm">
-            <Landmark className="h-5 w-5" />
-          </div>
+          <img
+            src="/govmate-icon.png"
+            alt="GovMate LK Logo"
+            className="h-10 w-10 object-contain"
+          />
           <div>
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold tracking-tight text-civic-navy">{t.brand}</span>
