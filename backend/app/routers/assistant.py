@@ -11,7 +11,7 @@ from app.services.gemini_client import (
     INSUFFICIENT_MESSAGES,
     generate_grounded_answer,
 )
-from app.services.rag import retrieve_relevant_chunks
+from app.services.rag import retrieve_relevant_chunks, tokenize
 
 router = APIRouter(prefix="/api/assistant", tags=["Assistant"])
 
@@ -27,7 +27,11 @@ def ask_assistant(
         top_k=4,
     )
 
-    if retrieval.insufficient_evidence and not req.document_context:
+    doc_matches = bool(
+        req.document_context
+        and (set(tokenize(req.question)) & set(tokenize(req.document_context)))
+    )
+    if retrieval.insufficient_evidence and not doc_matches:
         return AssistantAskResponse(
             answer=INSUFFICIENT_MESSAGES[req.language],
             language=req.language,
